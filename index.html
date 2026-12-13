@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Berdua</title>
+<meta name="theme-color" content="#ecf1ed">
+<style>
+:root{--bg:#ecf1ed;--card:#fafcfa;--tx:#2c3a37;--mu:#55625f;--bd:rgba(44,58,55,.18);--pri:#55785f;--onp:#f8f7f4;--g:#266848;--r:#a8392f;--ring:rgba(154,142,194,.5);--s:5px 5px 12px rgba(96,112,102,.22),-5px -5px 12px rgba(255,255,255,.95);--si:inset 2px 2px 5px rgba(96,112,102,.22),inset -2px -2px 5px rgba(255,255,255,.9);color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#1b2220;--card:#263130;--tx:#e8eeeb;--mu:#a3b3ad;--bd:rgba(200,220,212,.16);--pri:#8fb59d;--onp:#12201a;--g:#6fcf9f;--r:#f59a90;--s:5px 5px 12px rgba(0,0,0,.45),-4px -4px 10px rgba(255,255,255,.03);--si:inset 2px 2px 5px rgba(0,0,0,.45),inset -2px -2px 5px rgba(255,255,255,.04)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 0}
+#app{max-width:480px;margin:0 auto;padding:12px 16px 120px}
+.pg{margin:8px 4px 14px;font-size:22px;font-weight:700}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--s);padding:16px;margin-bottom:14px}
+small{color:var(--mu);font-size:12px}.rl{display:block;margin-top:6px}
+label{display:block;font-size:12px;font-weight:600;color:var(--mu);margin:12px 0 6px}
+input{width:100%;font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1px solid transparent;border-radius:14px;box-shadow:var(--si);padding:12px 14px}
+input:focus{outline:0;border-color:var(--pri);box-shadow:var(--si),0 0 0 4px var(--ring)}
+button,.btn,.lnk{font:inherit;cursor:pointer;transition:transform .15s,box-shadow .2s}
+button:active{transform:scale(.97)}
+.btn{display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:999px;background:var(--pri);color:var(--onp);font-weight:700;box-shadow:var(--s);text-align:center;text-decoration:none}
+.btn.out{background:var(--card);color:var(--pri)}.btn.dg{color:var(--r)}
+.chip{border:0;border-radius:999px;background:var(--card);color:var(--tx);padding:9px 14px;box-shadow:var(--s)}
+.dr{display:flex;gap:8px}
+.it{display:flex;align-items:center;gap:12px;padding:12px;margin:10px 0;background:var(--card);border-radius:18px;box-shadow:var(--s)}
+.it.dn .mid b{text-decoration:line-through;color:var(--mu)}
+.mid{flex:1;min-width:0;display:flex;flex-direction:column}
+.ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--pri);background:none;color:var(--onp);font-weight:700;padding:0}
+.ck[aria-pressed=true]{background:var(--pri)}
+.x{border:0;background:none;color:var(--mu);font-size:16px;padding:6px 8px}
+.ic{font-size:20px}.lk{text-decoration:none;font-size:20px}
+.mn{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sbtn{width:42px;height:42px;border:0;border-radius:50%;background:var(--card);box-shadow:var(--s);font-size:20px;color:var(--tx)}
+.bat{height:10px;border-radius:99px;background:var(--bg);box-shadow:var(--si);margin:12px 0 6px;overflow:hidden}
+.bat i{display:block;height:100%;background:var(--pri)}
+.code{font-size:26px;letter-spacing:2px;margin:8px 0;word-break:break-all}
+.em{text-align:center;color:var(--mu);margin:30px 0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -6px 18px rgba(0,0,0,.12);padding-bottom:env(safe-area-inset-bottom)}
+nav[hidden]{display:none}
+nav button{flex:1;border:0;background:none;padding:10px 0 8px;font-size:12px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:20px}nav button.on{color:var(--pri);font-weight:700}
+#toast{position:fixed;left:16px;right:16px;bottom:90px;max-width:448px;margin:0 auto;background:var(--tx);color:var(--bg);padding:12px 16px;border-radius:14px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;text-align:center}
+#toast.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="app"></div><nav id="nav" hidden></nav><div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+const SB_URL="",SB_KEY="";   // isi dengan Project URL dan anon key dari Supabase
+const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const ym=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+let sb,U=null,P=[],CODE="",C=null,tab="home",M=ym(new Date()),IT=[],PL=[],ST=[],ch=null,rt=0,pend=0,poll=0,cf=0,PG=null;
+const me=()=>P.find(x=>x.id===U.id)||{name:""},pa=()=>P.find(x=>x.id!==U.id),nameOf=id=>(P.find(x=>x.id===id)||{}).name||"pasangan";
+const fcode=c=>(c||"").replace(/(.{4})(?=.)/g,"$1-");
+const ago=i=>{const m=Math.round((Date.now()-new Date(i))/6e4);return m<1?"baru saja":m<60?m+" menit lalu":m<1440?Math.round(m/60)+" jam lalu":Math.round(m/1440)+" hari lalu"};
+function toast(m){const t=$("#toast");t.textContent=m;t.className="on";clearTimeout(toast.t);toast.t=setTimeout(()=>t.className="",3200)}
+async function run(p){try{const r=await p;if(r&&r.error){toast(r.error.message||"Terjadi kesalahan");return null}return r}catch(e){toast("Tidak ada koneksi atau server bermasalah");return null}}
+
+async function init(){
+ const u=window.SB_URL||SB_URL,k=window.SB_KEY||SB_KEY;
+ if(!u||!k||!window.supabase){$("#app").innerHTML=`<div class="pg">Berdua</div><div class="card"><b>Server belum diatur</b><small class="rl">Isi SB_URL dan SB_KEY di bagian atas index.html dengan data proyek Supabase-mu, lalu muat ulang. Pastikan juga ada koneksi internet.</small></div>`;return}
+ sb=window.supabase.createClient(u,k);
+ const r=await sb.auth.getSession();U=r.data.session?r.data.session.user:null;
+ sb.auth.onAuthStateChange((_e,s)=>{const n=s?s.user:null;if((n&&n.id)!==(U&&U.id)){U=n;boot()}});
+ boot()}
+async function loadP(){const r=await run(sb.from("profiles").select("id,name,couple_id"));P=r?r.data:[];C=me().couple_id||null;CODE="";
+ if(C){const c=await run(sb.from("couples").select("code"));CODE=c&&c.data[0]?c.data[0].code:""}}
+async function loadAll(){if(!C)return;
+ const[a,b,c]=await Promise.all([run(sb.from("shopping_items").select("*").eq("month",M).order("created_at")),run(sb.from("places").select("*").order("created_at")),run(sb.from("status").select("*"))]);
+ IT=a?a.data:[];PL=b?b.data:[];ST=c?c.data:[]}
+async function boot(){clearInterval(poll);
+ if(!U){C=null;P=[];if(ch){sb.removeChannel(ch);ch=null}return view()}
+ await loadP();
+ if(C){await loadAll();sub();if(!pa())poll=setInterval(async()=>{await loadP();if(pa()){clearInterval(poll);view()}},4000)}
+ else if(ch){sb.removeChannel(ch);ch=null}
+ view()}
+function sub(){if(ch)sb.removeChannel(ch);ch=sb.channel("c-"+C);["shopping_items","places","status"].forEach(t=>ch.on("postgres_changes",{event:"*",schema:"public",table:t,filter:"couple_id=eq."+C},refresh));ch.subscribe()}
+function refresh(){clearTimeout(rt);rt=setTimeout(async()=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)){pend=1;return}pend=0;await loadAll();view()},250)}
+addEventListener("focusout",()=>{if(pend)setTimeout(refresh,300)});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&C)refresh()});
+
+function view(){const a=$("#app"),n=$("#nav");
+ if(!U){n.hidden=true;a.innerHTML=authH();return}
+ if(!C){n.hidden=true;a.innerHTML=pairH();return}
+ n.hidden=false;n.innerHTML=[["home","🏠","Beranda"],["buy","🛒","Belanja"],["pl","📍","Tempat"],["set","⚙️","Setelan"]].map(([k,i,l])=>`<button class="${tab===k?"on":""}" onclick="go('${k}')"><span>${i}</span>${l}</button>`).join("");
+ a.innerHTML=({home:homeH,buy:buyH,pl:plH,set:setH})[tab]()}
+function go(t){tab=t;cf=0;view()}
+
+const authH=()=>`<div class="pg">Berdua</div><div class="card"><b>Masuk atau daftar</b><small class="rl">Untuk dua orang yang sama-sama setuju berbagi daftar dan, saat kamu menekan tombolnya, lokasi.</small><label for="nm">Nama panggilan (untuk daftar)</label><input id="nm" autocomplete="nickname"><label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="pw">Kata sandi</label><input id="pw" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter"><button class="btn" onclick="login()">Masuk</button><button class="btn out" onclick="signup()">Daftar akun baru</button></div>`;
+const pairH=()=>`<div class="pg">Hubungkan</div><div class="card"><b>Buat kode pasangan</b><small class="rl">Kamu membuat kode, lalu pasanganmu memasukkannya di HP-nya.</small><button class="btn" onclick="mk()">Buat kode</button></div><div class="card"><b>Punya kode?</b><label for="kd">Kode dari pasanganmu</label><input id="kd" autocapitalize="characters" autocomplete="off" placeholder="ABCD-EF01-2345"><small class="rl">Dengan bergabung, kalian berdua setuju berbagi daftar belanja, tempat favorit, dan lokasi yang kamu bagikan sendiri.</small><button class="btn out" onclick="jn()">Gabung</button></div><button class="btn out" onclick="logout()">Keluar</button>`;
+function homeH(){const p=pa(),s=p&&ST.find(x=>x.user_id===p.id),my=ST.find(x=>x.user_id===U.id);
+ let h=`<div class="pg">Halo, ${esc(me().name)}</div>`;
+ if(!p)return h+`<div class="card"><b>Menunggu pasangan</b><small class="rl">Berikan kode ini ke pasanganmu:</small><div class="code">${esc(fcode(CODE))}</div><small>Kode tidak bisa dipakai lagi setelah pasanganmu bergabung.</small></div>`;
+ h+=`<div class="card"><b>${esc(p.name)}</b>`+(s?`<small class="rl">Dibagikan ${ago(s.updated_at)}</small><div class="bat" role="img" aria-label="Baterai"><i style="width:${s.battery==null?0:s.battery}%"></i></div><small>${s.battery==null?"Baterai tidak dibagikan":"Baterai "+s.battery+"%"+(s.charging?" · mengisi":"")}</small>${s.lat!=null?`<a class="btn out lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}">Lihat lokasi di peta</a>`:""}`:`<small class="rl">${esc(p.name)} belum membagikan lokasi atau baterai.</small>`)+`</div>`;
+ return h+`<div class="card"><b>Bagikan ke ${esc(p.name)}</b><small class="rl">Lokasi dan baterai hanya dikirim saat kamu menekan tombol ini. Kamu bisa menghapusnya kapan saja.</small><button class="btn" id="shb" onclick="share()">Bagikan lokasi dan baterai sekarang</button>${my?`<button class="btn out dg" onclick="unshare()">Hapus lokasiku</button><small class="rl">Terakhir kamu bagikan ${ago(my.updated_at)}</small>`:""}</div>`}
+function buyH(){const[y,m]=M.split("-").map(Number),n=IT.length,d=IT.filter(x=>x.done).length;
+ return `<div class="pg">Belanja bulanan</div><div class="mn"><button class="sbtn" onclick="mm(-1)" aria-label="Bulan sebelumnya">‹</button><b>${BLN[m-1]} ${y}</b><button class="sbtn" onclick="mm(1)" aria-label="Bulan berikutnya">›</button></div><div class="card"><div class="dr"><input id="in" aria-label="Barang" placeholder="Barang" autocomplete="off" onkeydown="if(event.key==='Enter')addI()"><input id="iq" aria-label="Jumlah" placeholder="Jumlah" autocomplete="off" style="flex:0 0 96px"></div><button class="btn" onclick="addI()">Tambah</button></div>`
+ +(n?`<small class="rl" style="margin:0 4px 6px">${d} dari ${n} sudah dibeli</small>`:"")
+ +IT.map(x=>`<div class="it ${x.done?"dn":""}"><button class="ck" onclick="tgl('${x.id}')" aria-pressed="${!!x.done}" aria-label="Tandai dibeli">${x.done?"✓":""}</button><div class="mid"><b>${esc(x.name)}</b><small>${esc(x.qty||"")}${x.done&&x.done_by?(x.qty?" · ":"")+"dibeli "+esc(nameOf(x.done_by)):""}</small></div><button class="x" onclick="delI('${x.id}')" aria-label="Hapus">✕</button></div>`).join("")
+ +(n?"":`<p class="em">Belum ada barang bulan ini.</p>`)+`<button class="btn out" onclick="cp()">Salin dari bulan lalu</button>`}
+const plH=()=>`<div class="pg">Tempat favorit</div><div class="card"><input id="pn" aria-label="Nama tempat" placeholder="Nama tempat" autocomplete="off"><input id="pt" aria-label="Catatan" placeholder="Catatan (opsional)" autocomplete="off" style="margin-top:8px"><button class="chip" style="margin-top:12px" onclick="pgeo()">📍 Pakai lokasi saya sekarang</button><small class="rl" id="pgs">${PG?"Lokasi tersimpan ("+PG[0].toFixed(4)+", "+PG[1].toFixed(4)+")":""}</small><button class="btn" onclick="addP()">Simpan tempat</button></div>`
+ +PL.map(x=>`<div class="it"><span class="ic">📍</span><div class="mid"><b>${esc(x.name)}</b><small>${esc(x.note||"")}</small></div>${x.lat!=null?`<a class="lk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}" aria-label="Buka di peta">🗺️</a>`:""}<button class="x" onclick="delP('${x.id}')" aria-label="Hapus">✕</button></div>`).join("")+(PL.length?"":`<p class="em">Belum ada tempat favorit.</p>`);
+function setH(){const p=pa();return `<div class="pg">Setelan</div><div class="card"><b>Namamu</b><input id="sn" aria-label="Namamu" value="${esc(me().name)}" maxlength="30" style="margin-top:8px"><button class="btn out" onclick="rn()">Simpan nama</button></div><div class="card"><b>Pasangan</b><small class="rl">${p?esc(p.name)+" terhubung denganmu.":"Belum ada pasangan yang bergabung."}</small><small class="rl">Memutus hubungan menghapus lokasi yang kamu bagikan. Kalau tidak ada anggota tersisa, semua daftar ikut terhapus.</small><button class="btn out dg" onclick="lv()">${cf?"Tekan lagi untuk memutus":"Putuskan hubungan"}</button></div><div class="card"><b>Akun</b><small class="rl">${esc(U.email||"")}</small><button class="btn out" onclick="logout()">Keluar</button></div>`}
+
+async function login(){const r=await run(sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value}));if(r&&r.data.user){U=r.data.user;boot()}}
+async function signup(){const r=await run(sb.auth.signUp({email:$("#em").value.trim(),password:$("#pw").value,options:{data:{name:$("#nm").value.trim()}}}));
+ if(!r)return;if(r.data.session){U=r.data.user;boot()}else toast("Cek emailmu untuk konfirmasi, lalu masuk.")}
+async function logout(){await run(sb.auth.signOut());U=null;boot()}
+async function mk(){if(await run(sb.rpc("create_couple")))boot()}
+async function jn(){if(await run(sb.rpc("join_couple",{k:$("#kd").value})))boot()}
+async function rn(){if(await run(sb.rpc("set_name",{n:$("#sn").value}))){await loadP();toast("Nama disimpan");view()}}
+async function lv(){if(!cf){cf=1;view();return}cf=0;if(await run(sb.rpc("leave_couple"))){tab="home";boot()}}
+async function addI(){const n=$("#in").value.trim();if(!n)return;if(await run(sb.from("shopping_items").insert({couple_id:C,month:M,name:n.slice(0,80),qty:$("#iq").value.trim().slice(0,30)}))){await loadAll();view();$("#in").focus()}}
+async function tgl(id){const x=IT.find(i=>i.id===id);if(!x)return;if(await run(sb.from("shopping_items").update({done:!x.done,done_by:x.done?null:U.id}).eq("id",id))){await loadAll();view()}}
+async function delI(id){if(await run(sb.from("shopping_items").delete().eq("id",id))){await loadAll();view()}}
+async function mm(d){const[y,m]=M.split("-").map(Number);M=ym(new Date(y,m-1+d,1));await loadAll();view()}
+async function cp(){const[y,m]=M.split("-").map(Number),r=await run(sb.from("shopping_items").select("name,qty").eq("month",ym(new Date(y,m-2,1))));if(!r)return;
+ const have=new Set(IT.map(x=>x.name.toLowerCase())),rows=r.data.filter(x=>!have.has(x.name.toLowerCase())).map(x=>({couple_id:C,month:M,name:x.name,qty:x.qty}));
+ if(!rows.length)return toast("Tidak ada barang baru untuk disalin");if(await run(sb.from("shopping_items").insert(rows))){await loadAll();view()}}
+function geo(ok){if(!navigator.geolocation)return toast("Browser ini tidak mendukung lokasi");navigator.geolocation.getCurrentPosition(ok,e=>toast("Tidak bisa membaca lokasi: "+e.message),{enableHighAccuracy:true,timeout:15000,maximumAge:0})}
+function pgeo(){geo(p=>{PG=[p.coords.latitude,p.coords.longitude];$("#pgs").textContent="Lokasi tersimpan ("+PG[0].toFixed(4)+", "+PG[1].toFixed(4)+")"})}
+async function addP(){const n=$("#pn").value.trim();if(!n)return;if(await run(sb.from("places").insert({couple_id:C,name:n.slice(0,60),note:$("#pt").value.trim().slice(0,200),lat:PG?PG[0]:null,lng:PG?PG[1]:null}))){PG=null;await loadAll();view()}}
+async function delP(id){if(await run(sb.from("places").delete().eq("id",id))){await loadAll();view()}}
+function share(){geo(async p=>{let b=null,c=null;try{const bt=await navigator.getBattery();b=Math.round(bt.level*100);c=bt.charging}catch(e){}
+ if(await run(sb.from("status").upsert({user_id:U.id,couple_id:C,battery:b,charging:c,lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,updated_at:new Date().toISOString()}))){await loadAll();view();toast(b==null?"Lokasi dibagikan (baterai tidak terbaca di browser ini)":"Lokasi dan baterai dibagikan")}})}
+async function unshare(){if(await run(sb.from("status").delete().eq("user_id",U.id))){await loadAll();view();toast("Lokasimu sudah dihapus")}}
+init();
+</script></body></html>
