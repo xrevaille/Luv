@@ -62,6 +62,21 @@ const me=()=>P.find(x=>x.id===U.id)||{name:""},pa=()=>P.find(x=>x.id!==U.id),nam
 const fcode=c=>(c||"").replace(/(.{4})(?=.)/g,"$1-");
 const ago=i=>{const m=Math.round((Date.now()-new Date(i))/6e4);return m<1?"baru saja":m<60?m+" menit lalu":m<1440?Math.round(m/60)+" jam lalu":Math.round(m/1440)+" hari lalu"};
 function toast(m){const t=$("#toast");t.textContent=m;t.className="on";clearTimeout(toast.t);toast.t=setTimeout(()=>t.className="",3200)}
+const APP_V="1.1";   // naikkan angka ini setiap kali kamu mengunggah pembaruan, supaya pengguna bisa melihat versinya berubah
+let DP=null;
+const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();DP=e});
+addEventListener("appinstalled",()=>{DP=null;document.querySelectorAll(".ins").forEach(x=>x.remove())});
+const appH=()=>`<div class="card"><b>Aplikasi</b>${standalone()?"":'<button class="btn ins" onclick="pasang()">Pasang aplikasi</button>'}<button class="btn out" onclick="perbarui()">Perbarui aplikasi</button><small class="rl">Versi ${APP_V}. Tekan "Perbarui aplikasi" kalau ada pembaruan.</small></div>`;
+async function pasang(){
+ if(DP){const d=DP;DP=null;d.prompt();const r=await d.userChoice;if(r.outcome==="accepted")toast("Aplikasi dipasang");return}
+ toast(/iphone|ipad|ipod/i.test(navigator.userAgent)?"Ketuk tombol Bagikan, lalu Tambah ke Layar Utama":"Ketuk ⋮ di browser, lalu pilih Pasang aplikasi")}
+async function perbarui(){
+ if(!navigator.onLine){toast("Perlu internet untuk memperbarui");return}
+ toast("Memperbarui…");
+ try{const g=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(g)await g.update();
+  if(window.caches)await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(_){}
+ location.reload()}
 async function run(p){try{const r=await p;if(r&&r.error){toast(r.error.message||"Terjadi kesalahan");return null}return r}catch(e){toast("Tidak ada koneksi atau server bermasalah");return null}}
 
 async function init(){
@@ -94,7 +109,7 @@ function view(){const a=$("#app"),n=$("#nav");
  a.innerHTML=({home:homeH,buy:buyH,pl:plH,set:setH})[tab]()}
 function go(t){tab=t;cf=0;view()}
 
-const authH=()=>`<div class="pg">Berdua</div><div class="card"><b>Masuk atau daftar</b><small class="rl">Untuk dua orang yang sama-sama setuju berbagi daftar dan, saat kamu menekan tombolnya, lokasi.</small><label for="nm">Nama panggilan (untuk daftar)</label><input id="nm" autocomplete="nickname"><label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="pw">Kata sandi</label><input id="pw" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter"><button class="btn" onclick="login()">Masuk</button><button class="btn out" onclick="signup()">Daftar akun baru</button></div>`;
+const authH=()=>`<div class="pg">Berdua</div><div class="card"><b>Masuk atau daftar</b><small class="rl">Untuk dua orang yang sama-sama setuju berbagi daftar dan, saat kamu menekan tombolnya, lokasi.</small><label for="nm">Nama panggilan (untuk daftar)</label><input id="nm" autocomplete="nickname"><label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="pw">Kata sandi</label><input id="pw" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter"><button class="btn" onclick="login()">Masuk</button><button class="btn out" onclick="signup()">Daftar akun baru</button></div>${appH()}`;
 const pairH=()=>`<div class="pg">Hubungkan</div><div class="card"><b>Buat kode pasangan</b><small class="rl">Kamu membuat kode, lalu pasanganmu memasukkannya di HP-nya.</small><button class="btn" onclick="mk()">Buat kode</button></div><div class="card"><b>Punya kode?</b><label for="kd">Kode dari pasanganmu</label><input id="kd" autocapitalize="characters" autocomplete="off" placeholder="ABCD-EF01-2345"><small class="rl">Dengan bergabung, kalian berdua setuju berbagi daftar belanja, tempat favorit, dan lokasi yang kamu bagikan sendiri.</small><button class="btn out" onclick="jn()">Gabung</button></div><button class="btn out" onclick="logout()">Keluar</button>`;
 function homeH(){const p=pa(),s=p&&ST.find(x=>x.user_id===p.id),my=ST.find(x=>x.user_id===U.id);
  let h=`<div class="pg">Halo, ${esc(me().name)}</div>`;
@@ -108,7 +123,7 @@ function buyH(){const[y,m]=M.split("-").map(Number),n=IT.length,d=IT.filter(x=>x
  +(n?"":`<p class="em">Belum ada barang bulan ini.</p>`)+`<button class="btn out" onclick="cp()">Salin dari bulan lalu</button>`}
 const plH=()=>`<div class="pg">Tempat favorit</div><div class="card"><input id="pn" aria-label="Nama tempat" placeholder="Nama tempat" autocomplete="off"><input id="pt" aria-label="Catatan" placeholder="Catatan (opsional)" autocomplete="off" style="margin-top:8px"><button class="chip" style="margin-top:12px" onclick="pgeo()">📍 Pakai lokasi saya sekarang</button><small class="rl" id="pgs">${PG?"Lokasi tersimpan ("+PG[0].toFixed(4)+", "+PG[1].toFixed(4)+")":""}</small><button class="btn" onclick="addP()">Simpan tempat</button></div>`
  +PL.map(x=>`<div class="it"><span class="ic">📍</span><div class="mid"><b>${esc(x.name)}</b><small>${esc(x.note||"")}</small></div>${x.lat!=null?`<a class="lk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}" aria-label="Buka di peta">🗺️</a>`:""}<button class="x" onclick="delP('${x.id}')" aria-label="Hapus">✕</button></div>`).join("")+(PL.length?"":`<p class="em">Belum ada tempat favorit.</p>`);
-function setH(){const p=pa();return `<div class="pg">Setelan</div><div class="card"><b>Namamu</b><input id="sn" aria-label="Namamu" value="${esc(me().name)}" maxlength="30" style="margin-top:8px"><button class="btn out" onclick="rn()">Simpan nama</button></div><div class="card"><b>Pasangan</b><small class="rl">${p?esc(p.name)+" terhubung denganmu.":"Belum ada pasangan yang bergabung."}</small><small class="rl">Memutus hubungan menghapus lokasi yang kamu bagikan. Kalau tidak ada anggota tersisa, semua daftar ikut terhapus.</small><button class="btn out dg" onclick="lv()">${cf?"Tekan lagi untuk memutus":"Putuskan hubungan"}</button></div><div class="card"><b>Akun</b><small class="rl">${esc(U.email||"")}</small><button class="btn out" onclick="logout()">Keluar</button></div>`}
+function setH(){const p=pa();return `<div class="pg">Setelan</div><div class="card"><b>Namamu</b><input id="sn" aria-label="Namamu" value="${esc(me().name)}" maxlength="30" style="margin-top:8px"><button class="btn out" onclick="rn()">Simpan nama</button></div><div class="card"><b>Pasangan</b><small class="rl">${p?esc(p.name)+" terhubung denganmu.":"Belum ada pasangan yang bergabung."}</small><small class="rl">Memutus hubungan menghapus lokasi yang kamu bagikan. Kalau tidak ada anggota tersisa, semua daftar ikut terhapus.</small><button class="btn out dg" onclick="lv()">${cf?"Tekan lagi untuk memutus":"Putuskan hubungan"}</button></div><div class="card"><b>Akun</b><small class="rl">${esc(U.email||"")}</small><button class="btn out" onclick="logout()">Keluar</button></div>${appH()}`}
 
 async function login(){const r=await run(sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value}));if(r&&r.data.user){U=r.data.user;boot()}}
 async function signup(){const r=await run(sb.auth.signUp({email:$("#em").value.trim(),password:$("#pw").value,options:{data:{name:$("#nm").value.trim()}}}));
