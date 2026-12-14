@@ -45,7 +45,7 @@ nav button span{font-size:20px}nav button.on{color:var(--pri);font-weight:700}
 <div id="app"></div><nav id="nav" hidden></nav><div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
-const SB_URL="",SB_KEY="";   // isi dengan Project URL dan anon key dari Supabase
+const SB_URL="https://aknqpnnpaiezyqjcivez.supabase.co/rest/v1/",SB_KEY="sb_publishable_JAJUMuo1t4kqHGD_RTMq0g_iPaF6xGD";   // isi dengan Project URL dan anon key dari Supabase
 const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 const ym=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
