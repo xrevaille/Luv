@@ -2,7 +2,15 @@
 <html lang="id"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Berdua</title>
-<meta name="theme-color" content="#ecf1ed">
+<meta name="theme-color" content="#ecf1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b2220" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Berdua">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{--bg:#ecf1ed;--card:#fafcfa;--tx:#2c3a37;--mu:#55625f;--bd:rgba(44,58,55,.18);--pri:#55785f;--onp:#f8f7f4;--g:#266848;--r:#a8392f;--ring:rgba(154,142,194,.5);--s:5px 5px 12px rgba(96,112,102,.22),-5px -5px 12px rgba(255,255,255,.95);--si:inset 2px 2px 5px rgba(96,112,102,.22),inset -2px -2px 5px rgba(255,255,255,.9);color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#1b2220;--card:#263130;--tx:#e8eeeb;--mu:#a3b3ad;--bd:rgba(200,220,212,.16);--pri:#8fb59d;--onp:#12201a;--g:#6fcf9f;--r:#f59a90;--s:5px 5px 12px rgba(0,0,0,.45),-4px -4px 10px rgba(255,255,255,.03);--si:inset 2px 2px 5px rgba(0,0,0,.45),inset -2px -2px 5px rgba(255,255,255,.04)}}
@@ -45,7 +53,7 @@ nav button span{font-size:20px}nav button.on{color:var(--pri);font-weight:700}
 <div id="app"></div><nav id="nav" hidden></nav><div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
-const SB_URL="https://aknqpnnpaiezyqjcivez.supabase.co/rest/v1/",SB_KEY="sb_publishable_JAJUMuo1t4kqHGD_RTMq0g_iPaF6xGD";   // isi dengan Project URL dan anon key dari Supabase
+const SB_URL="https://aknqpnnpaiezyqjcivez.supabase.co",SB_KEY="sb_publishable_JAJUMuo1t4kqHGD_RTMq0g_iPaF6xGD";   // isi dengan Project URL dan anon key dari Supabase
 const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 const ym=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
@@ -125,4 +133,5 @@ function share(){geo(async p=>{let b=null,c=null;try{const bt=await navigator.ge
  if(await run(sb.from("status").upsert({user_id:U.id,couple_id:C,battery:b,charging:c,lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,updated_at:new Date().toISOString()}))){await loadAll();view();toast(b==null?"Lokasi dibagikan (baterai tidak terbaca di browser ini)":"Lokasi dan baterai dibagikan")}})}
 async function unshare(){if(await run(sb.from("status").delete().eq("user_id",U.id))){await loadAll();view();toast("Lokasimu sudah dihapus")}}
 init();
-</script></body></html>
+</script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body></html>
