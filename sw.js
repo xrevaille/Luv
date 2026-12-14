@@ -1,12 +1,12 @@
 // Service worker Berdua. Naikkan VERSION setiap kali ada file yang diganti.
-const VERSION = "berdua-v2";
-const CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js";
+const VERSION = "berdua-v3";
+const LIBS = ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"];
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(async c => {
     await c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })));
-    try { await c.put(CDN, await fetch(new Request(CDN, { mode: "no-cors" }))); } catch (_) {}
+    for (const u of LIBS) { try { await c.put(u, await fetch(new Request(u, { mode: "no-cors" }))); } catch (_) {} }
   }).then(() => self.skipWaiting()));
 });
 
@@ -32,7 +32,7 @@ self.addEventListener("fetch", e => {
   }
 
   // Library Supabase dari CDN: pakai cache, perbarui diam-diam di belakang.
-  if (r.url === CDN) {
+  if (LIBS.includes(r.url)) {
     e.respondWith(caches.open(VERSION).then(c => c.match(r).then(m => {
       const net = fetch(r).then(res => { c.put(r, res.clone()); return res; }).catch(() => null);
       if (m) { e.waitUntil(net); return m; }
