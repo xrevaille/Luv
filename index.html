@@ -2,8 +2,8 @@
 <html lang="id"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Berdua</title>
-<meta name="theme-color" content="#ecf1ed" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1b2220" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eceef6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13151e" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -73,6 +73,67 @@ body.hm{overflow:hidden}.hm #app{padding:0;max-width:none}
 .bt{position:absolute;top:54px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(40,48,46,.88);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px}
 .dc{transform:translate(-50%,-50%);width:max-content;background:var(--lv);color:#fff;font-weight:700;font-size:12px;padding:4px 11px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .pn{font-size:22px;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+
+.tl{grid-template-columns:repeat(5,1fr);gap:8px}.tl button{font-size:12px}.tl span{font-size:24px}.t5{background:var(--bg)}
+.seg{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px}.seg button{flex:none;border:0;border-radius:999px;padding:9px 16px;background:var(--card);color:var(--mu);box-shadow:var(--s);font-weight:600}.seg button.on{background:var(--t2);color:var(--tx)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.wd{font-size:11px;color:var(--mu)}
+.dy{aspect-ratio:1;border:0;border-radius:50%;background:none;color:var(--tx);font-size:14px;padding:0}
+.dy.pr{background:#e86a92;color:#fff;font-weight:700}.dy.pp{background:var(--t3)}.dy.fr{background:var(--t1)}.dy.ov{box-shadow:inset 0 0 0 2px var(--lv)}.dy.td{outline:2px solid var(--pri)}.dy.sl{text-decoration:underline;font-weight:800}
+.cw{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.chip.on{background:var(--pri);color:var(--onp)}
+.br{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}.br span{width:112px;flex:none}.br i{height:10px;border-radius:9px;background:var(--lv)}
+.big{font-size:20px;font-weight:700;margin:4px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+nav button{position:relative}.dot{position:absolute;top:5px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;background:#e5484d;border:2px solid var(--card);box-sizing:content-box}
+#rb{position:fixed;z-index:8;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 4px) 12px 5px;background:var(--t3);color:var(--tx);font-size:12px;font-weight:600;text-align:center}
+#rb button{border:0;background:none;color:inherit;margin-left:10px;padding:0 4px}
+.hasrb #app{padding-top:46px}.hasrb .top{top:calc(env(safe-area-inset-top) + 40px)}
+
+/* ===== Tema kaca ===== */
+:root{--bg:#eceef6;--card:rgba(255,255,255,.55);--gb:rgba(255,255,255,.8);--tx:#262a3a;--mu:#5b6078;--bd:rgba(120,120,170,.22);--pri:#7466d9;--onp:#fff;--ring:rgba(116,102,217,.35);
+--s:0 8px 26px rgba(110,110,170,.16),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3);--si:inset 0 1px 3px rgba(100,100,150,.16);
+--t1:rgba(188,236,214,.65);--t2:rgba(208,198,250,.65);--t3:rgba(255,206,214,.65);--t4:rgba(196,224,250,.65)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 12% 8%,rgba(160,232,205,.6),transparent 70%),radial-gradient(55% 40% at 92% 18%,rgba(190,175,250,.6),transparent 70%),radial-gradient(60% 45% at 85% 92%,rgba(255,200,190,.55),transparent 70%),radial-gradient(50% 40% at 8% 88%,rgba(190,215,250,.5),transparent 70%)}
+.leaflet-tile-pane{filter:saturate(.75) brightness(1.04)}
+.card,.it,.chip,.sbtn,.pill,.sheet,nav,.tl button,.seg button,#toast{-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid var(--gb)}
+.card{border-radius:30px}.it{border-radius:24px}
+.sheet{background:rgba(255,255,255,.62);border-bottom:0;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:456px;margin:0 auto;padding-bottom:0;border-radius:999px;box-shadow:var(--s),0 10px 30px rgba(90,90,150,.18)}
+nav button{padding:9px 0 7px}nav button.on{color:var(--pri)}nav button.on span{background:rgba(150,136,235,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+#toast{bottom:calc(96px + env(safe-area-inset-bottom));background:rgba(38,42,58,.8);color:#fff;border-color:rgba(255,255,255,.2)}
+.btn{border:1px solid rgba(255,255,255,.8);background:linear-gradient(180deg,rgba(196,186,248,.92),rgba(164,150,236,.78));color:#2b2552;box-shadow:0 10px 24px rgba(140,125,225,.32),inset 0 1px 0 rgba(255,255,255,.85)}
+.btn.out{background:linear-gradient(180deg,rgba(255,236,228,.8),rgba(255,214,203,.6));color:var(--tx);box-shadow:0 8px 20px rgba(240,160,140,.22),inset 0 1px 0 rgba(255,255,255,.9)}
+.btn.ins{background:linear-gradient(180deg,rgba(196,244,222,.92),rgba(150,224,194,.75));color:#17402f;box-shadow:0 10px 24px rgba(90,190,150,.28),inset 0 1px 0 rgba(255,255,255,.9)}
+.btn.dg{color:var(--r)}
+.chip.on{background:linear-gradient(180deg,#9a8cf0,#7a6adf);color:#fff;border-color:rgba(255,255,255,.55)}
+.seg button.on{background:rgba(150,136,235,.4);color:var(--tx)}
+.tl button{box-shadow:var(--s)}.t5{background:rgba(255,255,255,.4)}
+input{background:rgba(255,255,255,.5);border:1px solid var(--gb);border-radius:999px;padding:12px 18px;box-shadow:var(--si)}
+input:focus{border-color:var(--pri);box-shadow:var(--si),0 0 0 4px var(--ring)}
+.ck{border-color:var(--pri);background:rgba(255,255,255,.4)}.ck[aria-pressed=true]{background:var(--pri)}
+.bat{background:rgba(255,255,255,.45)}
+.av.me{background:#46a58f}.av.pt{background:#ef9f8f}
+.dy.fr{background:rgba(150,200,245,.7)}.dy.pp{background:rgba(255,190,205,.7)}.dy.pr{box-shadow:0 4px 12px rgba(232,106,146,.4)}
+.dot{border-color:#fff}
+#rb{background:rgba(255,215,225,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.it,.chip,.sbtn,.pill,.sheet,nav,.seg button{background:rgba(250,250,255,.92)}}
+@media(prefers-color-scheme:dark){
+:root{--bg:#13151e;--card:rgba(255,255,255,.08);--gb:rgba(255,255,255,.16);--tx:#eceefa;--mu:#a9aec7;--bd:rgba(255,255,255,.14);--pri:#a99cf5;--onp:#1a1633;--ring:rgba(169,156,245,.4);
+--s:0 8px 26px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.04);--si:inset 0 1px 3px rgba(0,0,0,.45);
+--t1:rgba(110,200,170,.3);--t2:rgba(150,135,235,.34);--t3:rgba(240,130,160,.3);--t4:rgba(110,170,230,.3)}
+body::before{opacity:.5}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.8)}
+.sheet{background:rgba(28,31,44,.66)}
+nav{box-shadow:var(--s),0 10px 30px rgba(0,0,0,.4)}
+.btn{background:linear-gradient(180deg,rgba(160,145,240,.62),rgba(124,108,218,.5));color:#f4f1ff;border-color:rgba(255,255,255,.28);box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.out{background:rgba(255,190,175,.16);color:var(--tx);box-shadow:0 8px 20px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn.ins{background:linear-gradient(180deg,rgba(110,205,170,.5),rgba(80,170,135,.4));color:#dcfff0}
+input,.ck,.bat,.t5{background:rgba(255,255,255,.07)}
+.chip.on{background:linear-gradient(180deg,#7f70e0,#6558c8)}
+.seg button.on,nav button.on span{background:rgba(150,136,235,.35)}
+.dy.fr{background:rgba(110,170,230,.5)}.dy.pp{background:rgba(240,130,160,.4)}
+.dot{border-color:#13151e}
+#rb{background:rgba(120,60,85,.75)}
+}
 </style></head><body>
 <div id="app"></div><nav id="nav" hidden></nav><div id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -87,7 +148,7 @@ const me=()=>P.find(x=>x.id===U.id)||{name:""},pa=()=>P.find(x=>x.id!==U.id),nam
 const fcode=c=>(c||"").replace(/(.{4})(?=.)/g,"$1-");
 const ago=i=>{const m=Math.round((Date.now()-new Date(i))/6e4);return m<1?"baru saja":m<60?m+" menit lalu":m<1440?Math.round(m/60)+" jam lalu":Math.round(m/1440)+" hari lalu"};
 function toast(m){const t=$("#toast");t.textContent=m;t.className="on";clearTimeout(toast.t);toast.t=setTimeout(()=>t.className="",3200)}
-const APP_V="1.2";   // naikkan angka ini setiap kali kamu mengunggah pembaruan, supaya pengguna bisa melihat versinya berubah
+const APP_V="1.5";   // naikkan angka ini setiap kali kamu mengunggah pembaruan, supaya pengguna bisa melihat versinya berubah
 let DP=null;
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();DP=e});
@@ -128,13 +189,17 @@ addEventListener("focusout",()=>{if(pend)setTimeout(refresh,300)});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&C)refresh()});
 
 function view(){const a=$("#app"),n=$("#nav");
- document.body.classList.toggle("hm",!!U&&!!C&&tab==="home");
+ if(!U){PD=[];PDP=[];PDL=0;PS={me:false,pt:false};SEEN=0;RBX=0}
+ if(tab==="haid"&&PDL===1)SEEN=1;
+ rbSet();
+ document.body.classList.toggle("hm",!!U&&!!C&&tab==="home"&&!FAV);
  if(!U){killMap();n.hidden=true;a.innerHTML=authH();return}
  if(!C){killMap();n.hidden=true;a.innerHTML=pairH();return}
- n.hidden=false;n.innerHTML=[["home","🏠","Beranda"],["buy","🛒","Belanja"],["pl","📍","Tempat"],["set","⚙️","Setelan"]].map(([k,i,l])=>`<button class="${tab===k?"on":""}" onclick="go('${k}')"><span>${i}</span>${l}</button>`).join("");
- if(tab==="home"){if(MAP&&a.contains(MAP.getContainer())){homeUpd();return}killMap();a.innerHTML=homeH();homeInit();return}
- killMap();a.innerHTML=({buy:buyH,pl:plH,set:setH})[tab]()}
-function go(t){tab=t;cf=0;view()}
+ n.hidden=false;n.innerHTML=[["home","🗺️","Peta"],["haid","🌸","Haid"],["buy","🛒","Belanja"],["set","⚙️","Setelan"]].map(([k,i,l])=>`<button class="${tab===k?"on":""}" onclick="go('${k}')"><span>${i}</span>${l}${k==="haid"&&dotOn()?'<i class="dot"></i>':""}</button>`).join("");
+ if(!PDL){PDL=3;loadPD()}
+ if(tab==="home"&&!FAV){if(MAP&&a.contains(MAP.getContainer())){homeUpd();return}killMap();a.innerHTML=homeH();homeInit();return}
+ killMap();a.innerHTML=({buy:buyH,pl:plH,set:setH,haid:haidH,home:favH})[tab]()}
+function go(t){tab=t;FAV=0;cf=0;if(t==="haid"&&PDL===1)loadPD();view()}
 
 const authH=()=>`<div class="pg">Berdua</div><div class="card"><b>Masuk atau daftar</b><small class="rl">Untuk dua orang yang sama-sama setuju berbagi daftar dan, saat kamu menekan tombolnya, lokasi.</small><label for="nm">Nama panggilan (untuk daftar)</label><input id="nm" autocomplete="nickname"><label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="pw">Kata sandi</label><input id="pw" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter"><button class="btn" onclick="login()">Masuk</button><button class="btn out" onclick="signup()">Daftar akun baru</button></div>${appH()}`;
 const pairH=()=>`<div class="pg">Hubungkan</div><div class="card"><b>Buat kode pasangan</b><small class="rl">Kamu membuat kode, lalu pasanganmu memasukkannya di HP-nya.</small><button class="btn" onclick="mk()">Buat kode</button></div><div class="card"><b>Punya kode?</b><label for="kd">Kode dari pasanganmu</label><input id="kd" autocapitalize="characters" autocomplete="off" placeholder="ABCD-EF01-2345"><small class="rl">Dengan bergabung, kalian berdua setuju berbagi daftar belanja, tempat favorit, dan lokasi yang kamu bagikan sendiri.</small><button class="btn out" onclick="jn()">Gabung</button></div><button class="btn out" onclick="logout()">Keluar</button>`;
@@ -156,13 +221,90 @@ function mapUpd(){if(!MAP)return;MG.clearLayers();const p=pa(),m=stOf(U.id),t=p&
 function fit(q0){if(!MAP)return;const q=ptsNow();if(!q.length){if(!q0)toast("Belum ada lokasi yang dibagikan");return}
  MAP.fitBounds(q.length>1?q:[q[0],q[0]],{paddingTopLeft:[50,90],paddingBottomRight:[50,($("#sh")?$("#sh").offsetHeight:260)+30],maxZoom:q.length>1?16:15})}
 function rute(){const p=pa(),t=p&&stOf(p.id);if(!t||t.lat==null){toast("Pasanganmu belum membagikan lokasi");return}open(`https://www.google.com/maps/dir/?api=1&destination=${t.lat},${t.lng}`,"_blank","noopener")}
-async function refresh(){await loadAll();view();toast("Diperbarui")}
+async function segarkan(){await loadAll();view();toast("Diperbarui")}
 function sheetH(){const p=pa(),t=p&&stOf(p.id),m=stOf(U.id);let h='<i class="gr"></i>';
  h+=p?`<div class="rw"><div class="av pt sm">${ini(p.name)}</div><div class="mid"><b>${esc(p.name)}</b><small>${t?"Dibagikan "+ago(t.updated_at)+(t.battery==null?"":" · "+(t.charging?"⚡ ":"🔋 ")+t.battery+"%"):"Belum membagikan lokasi"}</small></div></div>`
  :`<div class="rw"><div class="av me sm">${ini(me().name)}</div><div class="mid"><b>Menunggu pasangan</b><small>Berikan kode ini ke pasanganmu:</small></div></div><div class="code">${esc(fcode(CODE))}</div><small>Kode tidak bisa dipakai lagi setelah pasanganmu bergabung.</small>`;
- return h+`<div class="tl" style="margin-top:12px"><button class="t1" id="shb" onclick="share()"><span>📍</span>Bagikan</button><button class="t2" onclick="fit()"><span>🎯</span>Pusatkan</button><button class="t3" onclick="rute()"><span>🧭</span>Rute</button><button class="t4" onclick="unshare()"><span>🗑️</span>Hapus</button></div><small class="rl">${m?"Terakhir kamu bagikan "+ago(m.updated_at)+". ":""}Lokasi dan baterai hanya dikirim saat kamu menekan Bagikan; Hapus menghapus lokasimu.</small><small class="rl">Peta © OpenStreetMap</small>`}
+ return h+`<div class="tl" style="margin-top:12px"><button class="t1" id="shb" onclick="share()"><span>📍</span>Bagikan</button><button class="t2" onclick="fit()"><span>🎯</span>Pusatkan</button><button class="t3" onclick="rute()"><span>🧭</span>Rute</button><button class="t4" onclick="FAV=1;view()"><span>⭐</span>Favorit</button><button class="t5" onclick="unshare()"><span>🗑️</span>Hapus</button></div><small class="rl">${m?"Terakhir kamu bagikan "+ago(m.updated_at)+". ":""}Lokasi dan baterai hanya dikirim saat kamu menekan Bagikan; Hapus menghapus lokasimu.</small><small class="rl">Peta © OpenStreetMap</small>`}
 function homeUpd(){$("#sh").innerHTML=sheetH();mapUpd()}
-const homeH=()=>`<div id="map"></div><div class="top"><div class="pill">Halo, ${esc(me().name)}</div><button class="sbtn" aria-label="Segarkan" onclick="refresh()">🔄</button></div><div class="sheet" id="sh"></div>`;
+let FAV=0,PD=[],PDL=0,HT="home",HM=ym(new Date()),HD="",DR=null;
+const SY=["Kram perut","Nyeri pinggang","Sakit kepala","Payudara sensitif","Jerawat","Perut kembung","Kelelahan","Mual","Nafsu makan berubah","Gejala PMS"],MD=["😊 Bahagia","😢 Sedih","😠 Marah","😰 Cemas","😖 Stres","😴 Lelah","😌 Tenang"],FL=["Sedikit","Sedang","Banyak"],CL=["Merah terang","Merah tua","Cokelat","Merah muda"];
+const ds=d=>ym(d)+"-"+String(d.getDate()).padStart(2,"0"),pd=x=>new Date(x+"T00:00:00"),ad=(x,n)=>{const d=pd(x);d.setDate(d.getDate()+n);return ds(d)},df=(a,b)=>Math.round((pd(a)-pd(b))/864e5),avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+let PDP=[],PS={me:false,pt:false},SEEN=0,RBX=0;
+const RO=()=>!!(pa()&&PS.pt&&!PD.length),PX=()=>RO()?PDP:PD;
+const pv=()=>RO()?"Data ini dibagikan oleh "+esc(pa().name)+" dan hanya bisa dilihat.":PS.me?"Data ini juga bisa dilihat pasanganmu.":"Data haid hanya bisa dilihat olehmu.";
+function rem(){const H=hstat(),t=ds(new Date());if(!H.last||PX().some(x=>x.period&&x.day===t))return null;const lt=df(t,H.nx),w=RO()?esc(pa().name)+": ":"";
+ if(lt>0)return{k:"late",t:w+"haid terlambat "+lt+" hari dari perkiraan"};
+ if(-lt<=3)return{k:"soon",t:w+"perkiraan haid "+(lt===0?"dimulai hari ini":(-lt)+" hari lagi")};return null}
+const dotOn=()=>PDL===1&&!SEEN&&!!rem();
+function rbSet(){let e=$("#rb");const r=U&&C&&PDL===1&&!RBX?rem():null;
+ if(!r||r.k!=="soon"){if(e)e.remove();document.body.classList.remove("hasrb");return}
+ if(!e){e=document.createElement("div");e.id="rb";document.body.appendChild(e)}
+ e.innerHTML=r.t+'<button aria-label="Tutup" onclick="RBX=1;rbSet()">✕</button>';document.body.classList.add("hasrb")}
+const lateH=()=>{const r=rem();return r&&r.k==="late"?`<div class="card" style="background:var(--t3)">⚠️ ${r.t}. Jika berlanjut atau kamu khawatir, konsultasikan ke tenaga kesehatan.</div>`:""};
+async function setShare(v){if(await run(sb.from("period_share").upsert({user_id:U.id,enabled:v}))){PS.me=v;toast(v?"Dibagikan ke pasangan":"Berbagi dimatikan");view()}}
+function shareH(){if(RO())return`<div class="card"><small class="rl">${pv()}</small></div>`;const p=pa();
+ return`<div class="card"><b>Berbagi dengan pasangan</b><small class="rl">${p?`Kalau dinyalakan, menu Haid ${esc(p.name)} akan menampilkan data yang sama dengan milikmu (hanya bisa dilihat, tidak bisa diubah). Bisa dimatikan kapan saja.`:"Hubungkan pasangan dulu untuk memakai fitur ini."}</small>${p?`<button class="btn${PS.me?" out":""}" onclick="setShare(${!PS.me})">${PS.me?"Berhenti berbagi":"Bagikan ke "+esc(p.name)}</button>`:""}</div>`}
+function roLog(){const r=PDP.find(x=>x.day===HD);if(!r)return`<div class="card"><b>${fd(HD)}</b><small class="rl">Belum ada catatan di hari ini.</small></div>`;
+ const f=[r.period&&"Haid"+(r.flow?" · "+r.flow:"")+(r.color?" · "+r.color:"")+(r.clots?" · ada gumpalan":""),(r.symptoms||[]).length&&"Gejala: "+r.symptoms.join(", "),r.mood&&"Mood: "+r.mood,r.sleep!=null&&"Tidur: "+r.sleep+" jam",r.water!=null&&"Air: "+r.water+" gelas",r.weight!=null&&"Berat: "+r.weight+" kg",r.stress!=null&&"Stres: "+r.stress+"/5",r.exercise&&"Aktivitas: "+r.exercise,r.note&&"Catatan: "+r.note].filter(Boolean);
+ return`<div class="card"><b>${fd(HD)}</b>${f.map(x=>`<p>${esc(x)}</p>`).join("")||'<small class="rl">Tidak ada isian.</small>'}</div>`}
+const favH=()=>`<button class="chip" onclick="FAV=0;view()">← Peta</button>`+plH();
+async function loadPD(){
+ const[a,b]=await Promise.all([run(sb.from("period_days").select("*").eq("user_id",U.id).order("day")),run(sb.from("period_share").select("*"))]);
+ if(!a||!b){PDL=2;view();return}
+ PD=a.data||[];const sh=b.data||[],p=pa();PS.me=sh.some(x=>x.user_id===U.id&&x.enabled);PS.pt=!!p&&sh.some(x=>x.user_id===p.id&&x.enabled);PDP=[];
+ if(PS.pt){const c=await run(sb.from("period_days").select("*").eq("user_id",p.id).order("day"));PDP=c?c.data||[]:[]}
+ PDL=1;view()}
+function hstat(){const d=PX().filter(x=>x.period).map(x=>x.day),st=[];d.forEach((x,i)=>{if(i===0||df(x,d[i-1])>1)st.push({s:x,n:1});else st[st.length-1].n++});
+ const cy=st.slice(1).map((x,i)=>df(x.s,st[i].s)),C=Math.round(avg(cy.slice(-6)))||28,L=Math.round(avg(st.slice(-6).map(x=>x.n)))||5,last=st.length?st[st.length-1].s:null,nx=last&&ad(last,C),ov=nx&&ad(nx,-14);
+ return{st,cy,C,L,last,nx,ov,fs:ov&&ad(ov,-5),fe:ov&&ad(ov,1)}}
+function hsub(){return`<div class="pg">Haid</div><div class="seg">${[["home","Beranda"],["log","Catatan"],["stat","Statistik"],["sehat","Kesehatan"]].map(([k,l])=>`<button class="${HT===k?"on":""}" onclick="HT='${k}';view()">${l}</button>`).join("")}</div>`}
+function haidH(){if(PDL===2)return hsub()+`<div class="card"><b>Data haid belum bisa dimuat</b><small class="rl">Jalankan file schema-haid.sql di SQL Editor Supabase (sekali saja), lalu coba lagi.</small><button class="btn" onclick="PDL=0;view()">Coba lagi</button></div>`;
+ if(PDL!==1)return hsub()+'<div class="em">Memuat…</div>';
+ return hsub()+({home:bdH,log:logH,stat:statH,sehat:sehatH})[HT]()}
+function bdH(){const H=hstat(),t=ds(new Date());let a="Belum ada data. Tandai hari pertama haidmu.",b="";
+ if(H.last){const cd=df(t,H.last)+1,inP=PX().some(x=>x.period&&x.day===t),lt=df(t,H.nx);
+  a=inP?`Haid hari ke-${cd}`:lt>0?`Terlambat ${lt} hari`:`Hari ke-${cd} siklus`;
+  b=lt>0?`Perkiraan haid seharusnya ${fd(H.nx)}.`:`Haid berikutnya sekitar ${fd(H.nx)} (${-lt} hari lagi).`;
+  if(t===H.ov)b+=" Hari ini perkiraan ovulasi.";else if(t>=H.fs&&t<=H.fe)b+=" Sedang masa subur (perkiraan)."}
+ return lateH()+`<div class="card"><small>Status siklus${RO()?" · "+esc(pa().name):""}</small><div class="big">${a}</div><small>${b}</small>${RO()?"":`<button class="btn" onclick="quick()">Haid mulai hari ini</button><button class="btn out" onclick="pick('${t}')">Catat hari ini</button>`}</div>`+calH()+`<small class="rl">Prediksi masa haid, masa subur, dan ovulasi hanyalah estimasi, bukan kepastian. ${pv()}</small>`}
+const fd=x=>pd(x).toLocaleDateString("id-ID",{day:"numeric",month:"long"});
+function calH(){const[y,m]=HM.split("-").map(Number),n=new Date(y,m,0).getDate(),H=hstat(),t=ds(new Date());
+ let g=["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(x=>`<b class="wd">${x}</b>`).join("")+"<i></i>".repeat((new Date(y,m-1,1).getDay()+6)%7);
+ for(let i=1;i<=n;i++){const k=HM+"-"+String(i).padStart(2,"0"),r=PX().find(x=>x.day===k);let c=r&&r.period?"pr":H.nx&&k>=H.nx&&k<=ad(H.nx,H.L-1)?"pp":H.fs&&k>=H.fs&&k<=H.fe?"fr":"";
+  if(k===H.ov)c+=" ov";if(k===t)c+=" td";if(k===HD)c+=" sl";g+=`<button class="dy ${c}" onclick="pick('${k}')">${i}</button>`}
+ return`<div class="card"><div class="mn"><button class="sbtn" onclick="hmo(-1)">‹</button><b>${new Date(y,m-1,1).toLocaleDateString("id-ID",{month:"long",year:"numeric"})}</b><button class="sbtn" onclick="hmo(1)">›</button></div><div class="cal">${g}</div><small class="rl">● Pink: haid · pink muda: prediksi haid · biru: masa subur · lingkaran ungu: ovulasi</small></div>`}
+function hmo(n){const[y,m]=HM.split("-").map(Number);HM=ym(new Date(y,m-1+n,1));view()}
+function pick(k){HD=k;HT="log";DR=null;view()}
+async function quick(){const t=ds(new Date()),r=PD.find(x=>x.day===t)||{};HD=t;DR={...r,day:t,period:true,symptoms:[...(r.symptoms||[])]};await saveD()}
+function sel(k,v){DR[k]=DR[k]===v?null:v;view()}
+function tgS(v){const a=DR.symptoms,i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);view()}
+function tgB(k){DR[k]=!DR[k];view()}
+function logH(){if(!HD)HD=ds(new Date());if(RO())return roLog();
+ if(!DR){const r=PD.find(x=>x.day===HD);DR=r?{...r,symptoms:[...(r.symptoms||[])]}:{day:HD,period:false,flow:null,color:null,clots:false,symptoms:[],mood:null,note:"",sleep:"",water:"",exercise:"",weight:"",stress:""}}
+ const D=DR,cs=(a,on,f,k)=>`<div class="cw">${a.map(x=>`<button class="chip${on(x)?" on":""}" onclick="${f}(${k?"'"+k+"',":""}'${x}')">${x}</button>`).join("")}</div>`,v=x=>x==null?"":esc(String(x)),inp=(l,k,t)=>`<div><label>${l}</label><input type="${t||"number"}" inputmode="decimal" value="${v(D[k])}" oninput="DR.${k}=this.value"></div>`;
+ return`<div class="card"><b>${fd(HD)}</b><label>Haid</label><div class="cw"><button class="chip${D.period?" on":""}" onclick="tgB('period')">Sedang haid</button></div>`+
+ (D.period?`<label>Volume darah</label>${cs(FL,x=>D.flow===x,"sel","flow")}`+`<label>Warna darah</label>${cs(CL,x=>D.color===x,"sel","color")}<div class="cw"><button class="chip${D.clots?" on":""}" onclick="tgB('clots')">Ada gumpalan</button></div>`:"")+
+ `<label>Gejala</label>${cs(SY,x=>D.symptoms.includes(x),"tgS")}<label>Mood</label>${cs(MD,x=>D.mood===x,"sel","mood")}`+
+ `<div class="g2">${inp("Tidur (jam)","sleep")}${inp("Air (gelas)","water")}${inp("Berat (kg)","weight")}${inp("Stres (1-5)","stress")}</div>${inp("Olahraga / aktivitas","exercise","text")}<label>Catatan harian</label><input type="text" value="${v(D.note)}" oninput="DR.note=this.value"><button class="btn" onclick="saveD()">Simpan</button></div>`}
+async function saveD(){const D=DR,n=x=>x===""||x==null?null:Number(x),P=!!D.period;
+ const row={user_id:U.id,day:HD,period:P,flow:P?D.flow||null:null,color:P?D.color||null:null,clots:P&&!!D.clots,symptoms:D.symptoms||[],mood:D.mood||null,note:D.note||null,sleep:n(D.sleep),water:n(D.water),exercise:D.exercise||null,weight:n(D.weight),stress:n(D.stress),updated_at:new Date().toISOString()};
+ if(await run(sb.from("period_days").upsert(row))){PD=PD.filter(x=>x.day!==HD).concat(row).sort((a,b)=>a.day<b.day?-1:1);DR=null;HT="home";toast("Tersimpan");view()}}
+function statH(){const H=hstat(),mo={},sy={},vo={};PX().forEach(x=>{if(x.mood)mo[x.mood]=(mo[x.mood]||0)+1;(x.symptoms||[]).forEach(k=>sy[k]=(sy[k]||0)+1);if(x.period&&x.flow)vo[x.flow]=(vo[x.flow]||0)+1});
+ const sd=H.cy.length>1?Math.sqrt(avg(H.cy.map(x=>(x-avg(H.cy))**2))):null,bars=o=>{const e=Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,6),m=Math.max(1,...e.map(x=>x[1]));return e.length?e.map(([k,x])=>`<div class="br"><span>${k}</span><i style="width:${x/m*45}%"></i><em>${x}</em></div>`).join(""):"<small>Belum ada data.</small>"};
+ return`<div class="g2"><div class="card"><small>Rata-rata siklus</small><div class="big">${H.cy.length?H.C+" hari":"-"}</div></div><div class="card"><small>Rata-rata haid</small><div class="big">${H.st.length?H.L+" hari":"-"}</div></div></div>`+
+ `<div class="card"><small>Keteraturan siklus</small><div class="big">${sd==null?"Butuh minimal 3 haid":sd<=3?"Teratur":sd<=7?"Cukup teratur":"Tidak teratur"}</div></div>`+
+ `<div class="card"><b>Riwayat siklus</b>${H.st.length?H.st.slice().reverse().slice(0,8).map(x=>{const i=H.st.indexOf(x);return`<div class="br"><span>${fd(x.s)}</span><em>${x.n} hari haid${i>0?" · siklus "+df(x.s,H.st[i-1].s)+" hari":""}</em></div>`}).join(""):"<small>Belum ada data.</small>"}</div>`+
+ `<div class="card"><b>Mood</b>${bars(mo)}</div><div class="card"><b>Gejala (jumlah hari)</b>${bars(sy)}</div><div class="card"><b>Volume darah (jumlah hari)</b>${bars(vo)}</div>`}
+function sehatH(){const H=hstat(),t=ds(new Date()),sd=H.cy.length>1?Math.sqrt(avg(H.cy.map(x=>(x-avg(H.cy))**2))):0,o=[];
+ if(H.last&&df(t,H.nx)>0)o.push(`Haid terlambat ${df(t,H.nx)} hari dari perkiraan. Jika berlanjut atau kamu khawatir, konsultasikan ke tenaga kesehatan.`);
+ if(H.cy.length>1&&sd>7)o.push("Panjang siklusmu cukup bervariasi. Catat rutin agar polanya terlihat, dan bicarakan dengan tenaga kesehatan jika terus begini.");
+ if(H.cy.length&&(H.C<21||H.C>35))o.push("Rata-rata siklusmu di luar rentang umum 21-35 hari. Pertimbangkan konsultasi dengan tenaga kesehatan.");
+ if(H.L>7)o.push("Rata-rata haidmu lebih dari 7 hari. Pertimbangkan konsultasi dengan tenaga kesehatan.");
+ if(H.last&&t>=H.fs&&t<=H.fe)o.push("Hari ini termasuk perkiraan masa subur.");
+ if(!o.length)o.push(H.st.length<3?"Data belum cukup. Prediksi makin baik setelah 3 siklus tercatat.":"Belum ada hal yang perlu diperhatikan dari data yang tercatat.");
+ return`<div class="card"><b>Insight</b>${o.map(x=>`<p>${x}</p>`).join("")}<small class="rl">Ini estimasi dari data yang dicatat, bukan diagnosis.</small></div>`+shareH()}
+const homeH=()=>`<div id="map"></div><div class="top"><div class="pill">Halo, ${esc(me().name)}</div><button class="sbtn" aria-label="Segarkan" onclick="segarkan()">🔄</button></div><div class="sheet" id="sh"></div>`;
 function homeInit(){if(window.L){MAP=L.map("map",{zoomControl:false,attributionControl:false}).setView([-2.5,118],5);
  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(MAP);MG=L.layerGroup().addTo(MAP);setTimeout(()=>MAP.invalidateSize(),0)}
  else $("#map").innerHTML='<div class="em">Peta butuh koneksi internet.</div>';
