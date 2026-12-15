@@ -2,8 +2,8 @@
 <html lang="id"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Berdua</title>
-<meta name="theme-color" content="#eceef6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#13151e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fdeef2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1317" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -88,51 +88,52 @@ nav button{position:relative}.dot{position:absolute;top:5px;left:calc(50% + 10px
 #rb button{border:0;background:none;color:inherit;margin-left:10px;padding:0 4px}
 .hasrb #app{padding-top:46px}.hasrb .top{top:calc(env(safe-area-inset-top) + 40px)}
 
-/* ===== Tema kaca ===== */
-:root{--bg:#eceef6;--card:rgba(255,255,255,.55);--gb:rgba(255,255,255,.8);--tx:#262a3a;--mu:#5b6078;--bd:rgba(120,120,170,.22);--pri:#7466d9;--onp:#fff;--ring:rgba(116,102,217,.35);
---s:0 8px 26px rgba(110,110,170,.16),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3);--si:inset 0 1px 3px rgba(100,100,150,.16);
---t1:rgba(188,236,214,.65);--t2:rgba(208,198,250,.65);--t3:rgba(255,206,214,.65);--t4:rgba(196,224,250,.65)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 12% 8%,rgba(160,232,205,.6),transparent 70%),radial-gradient(55% 40% at 92% 18%,rgba(190,175,250,.6),transparent 70%),radial-gradient(60% 45% at 85% 92%,rgba(255,200,190,.55),transparent 70%),radial-gradient(50% 40% at 8% 88%,rgba(190,215,250,.5),transparent 70%)}
-.leaflet-tile-pane{filter:saturate(.75) brightness(1.04)}
-.card,.it,.chip,.sbtn,.pill,.sheet,nav,.tl button,.seg button,#toast{-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid var(--gb)}
-.card{border-radius:30px}.it{border-radius:24px}
-.sheet{background:rgba(255,255,255,.62);border-bottom:0;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
-nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:456px;margin:0 auto;padding-bottom:0;border-radius:999px;box-shadow:var(--s),0 10px 30px rgba(90,90,150,.18)}
-nav button{padding:9px 0 7px}nav button.on{color:var(--pri)}nav button.on span{background:rgba(150,136,235,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
-#toast{bottom:calc(96px + env(safe-area-inset-bottom));background:rgba(38,42,58,.8);color:#fff;border-color:rgba(255,255,255,.2)}
-.btn{border:1px solid rgba(255,255,255,.8);background:linear-gradient(180deg,rgba(196,186,248,.92),rgba(164,150,236,.78));color:#2b2552;box-shadow:0 10px 24px rgba(140,125,225,.32),inset 0 1px 0 rgba(255,255,255,.85)}
-.btn.out{background:linear-gradient(180deg,rgba(255,236,228,.8),rgba(255,214,203,.6));color:var(--tx);box-shadow:0 8px 20px rgba(240,160,140,.22),inset 0 1px 0 rgba(255,255,255,.9)}
-.btn.ins{background:linear-gradient(180deg,rgba(196,244,222,.92),rgba(150,224,194,.75));color:#17402f;box-shadow:0 10px 24px rgba(90,190,150,.28),inset 0 1px 0 rgba(255,255,255,.9)}
-.btn.dg{color:var(--r)}
-.chip.on{background:linear-gradient(180deg,#9a8cf0,#7a6adf);color:#fff;border-color:rgba(255,255,255,.55)}
-.seg button.on{background:rgba(150,136,235,.4);color:var(--tx)}
-.tl button{box-shadow:var(--s)}.t5{background:rgba(255,255,255,.4)}
-input{background:rgba(255,255,255,.5);border:1px solid var(--gb);border-radius:999px;padding:12px 18px;box-shadow:var(--si)}
-input:focus{border-color:var(--pri);box-shadow:var(--si),0 0 0 4px var(--ring)}
-.ck{border-color:var(--pri);background:rgba(255,255,255,.4)}.ck[aria-pressed=true]{background:var(--pri)}
-.bat{background:rgba(255,255,255,.45)}
-.av.me{background:#46a58f}.av.pt{background:#ef9f8f}
-.dy.fr{background:rgba(150,200,245,.7)}.dy.pp{background:rgba(255,190,205,.7)}.dy.pr{box-shadow:0 4px 12px rgba(232,106,146,.4)}
+/* ===== Tema pink lembut ===== */
+:root{--bg:#fdeef2;--card:#fffafb;--tx:#3a2a31;--mu:#8d7882;--bd:rgba(246,115,157,.2);--pri:#f6739d;--onp:#fff;--ring:rgba(246,115,157,.3);--r:#d8454f;--g:#2f9a6b;--s:0 6px 18px rgba(240,120,160,.13);--si:inset 0 1px 3px rgba(200,110,140,.16);--t1:#fff2d3;--t2:#ece6fb;--t3:#fde1e8;--t4:#def3ea}
+.pg{font-size:26px;font-weight:800}.card{border-radius:26px}.it{border-radius:22px}
+.btn{background:linear-gradient(180deg,#f98aae,#f6739d);color:#fff;border:0;box-shadow:0 8px 18px rgba(246,115,157,.35)}
+.btn.out{background:#fff;color:var(--pri);border:1.5px solid rgba(246,115,157,.35);box-shadow:none}
+.btn.ins{background:#fff1d0;color:#8a5a00;border:0;box-shadow:none}
+.chip{background:#fff;color:var(--tx);box-shadow:none;border:1.5px solid rgba(246,115,157,.2)}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.seg{display:flex;gap:0;overflow:visible;background:#fbdfe7;border-radius:999px;padding:4px}
+.seg button{flex:1;border:0;background:none;box-shadow:none;color:var(--mu);padding:9px 2px;font-size:13px;font-weight:600;border-radius:999px}
+.seg button.on{background:var(--pri);color:#fff;box-shadow:0 4px 10px rgba(246,115,157,.35)}
+input{background:#fff;border:1.5px solid rgba(246,115,157,.22);border-radius:16px;box-shadow:none;padding:12px 14px}
+input:focus{border-color:var(--pri);box-shadow:0 0 0 4px var(--ring)}
+.ck{border-color:var(--pri);background:#fff}.ck[aria-pressed=true]{background:var(--pri)}
+.bat{background:#fbdfe7;box-shadow:none}
+.sbtn,.pill{background:#fff}
+.sheet{background:var(--card);border-radius:32px 32px 0 0;box-shadow:0 -8px 26px rgba(240,120,160,.2);padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.tl button{box-shadow:none;border:0}.t5{background:#fff1f4}
+.hero{background:linear-gradient(135deg,#fbb0c6,#f6739d);color:#fff;box-shadow:0 10px 24px rgba(246,115,157,.35)}
+.hero small{color:#fff;opacity:.92}.hero .big{color:#fff;font-size:26px}
+.hero .btn{background:#fff;color:#e0507e;box-shadow:0 6px 14px rgba(0,0,0,.1)}.hero .btn.out{background:rgba(255,255,255,.28);color:#fff}
+.dy.fr{background:rgba(150,200,245,.65)}.dy.pp{background:rgba(255,190,205,.75)}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:456px;margin:0 auto;border-radius:30px;background:#fff;box-shadow:0 8px 28px rgba(240,120,160,.28);padding:6px 4px 4px;align-items:flex-end}
+nav button{padding:6px 0 4px;color:#b59ea8}nav button.on{color:var(--pri);font-weight:700}
+nav button.on span{background:none;padding:0;box-shadow:none}nav button:not(.on) span{filter:grayscale(1) opacity(.55)}
+nav button.fab{flex:none;width:58px;height:58px;border-radius:50%;margin:-28px 6px 6px;padding:0;background:linear-gradient(180deg,#fb8fb2,#f6739d);color:#fff;font-size:32px;line-height:1;justify-content:center;box-shadow:0 10px 22px rgba(246,115,157,.5),0 0 0 5px var(--bg)}
 .dot{border-color:#fff}
-#rb{background:rgba(255,215,225,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.it,.chip,.sbtn,.pill,.sheet,nav,.seg button{background:rgba(250,250,255,.92)}}
+#toast{bottom:calc(96px + env(safe-area-inset-bottom));background:#3a2a31;color:#fff}
+#rb{background:#fde1e8;color:var(--tx)}
+#qa{position:fixed;inset:0;z-index:5;background:rgba(60,30,45,.35);display:flex;align-items:flex-end;justify-content:center;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+#qa div{width:100%;max-width:440px;background:var(--card);border-radius:28px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
 @media(prefers-color-scheme:dark){
-:root{--bg:#13151e;--card:rgba(255,255,255,.08);--gb:rgba(255,255,255,.16);--tx:#eceefa;--mu:#a9aec7;--bd:rgba(255,255,255,.14);--pri:#a99cf5;--onp:#1a1633;--ring:rgba(169,156,245,.4);
---s:0 8px 26px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.04);--si:inset 0 1px 3px rgba(0,0,0,.45);
---t1:rgba(110,200,170,.3);--t2:rgba(150,135,235,.34);--t3:rgba(240,130,160,.3);--t4:rgba(110,170,230,.3)}
-body::before{opacity:.5}
+:root{--bg:#1c1317;--card:#2a1c22;--tx:#f6e9ee;--mu:#b79ba7;--bd:rgba(255,160,190,.16);--pri:#ff8fb3;--onp:#2a0f1a;--ring:rgba(255,143,179,.35);--r:#f59a90;--g:#6fcf9f;--s:0 6px 18px rgba(0,0,0,.35);--si:inset 0 1px 3px rgba(0,0,0,.4);--t1:#40351f;--t2:#2f2848;--t3:#46242f;--t4:#1f3a30}
+.btn{color:#2a0f1a;background:linear-gradient(180deg,#ff9fbd,#ff8fb3);box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.btn.out{background:transparent;color:var(--pri);border-color:rgba(255,143,179,.4)}.btn.ins{background:#40351f;color:#ffe3a3}
+.chip{background:var(--card);color:var(--tx);border-color:rgba(255,143,179,.22)}.chip.on{background:var(--pri);color:#2a0f1a}
+.seg{background:#34222b}.seg button.on{color:#2a0f1a}
+input,.ck,.sbtn,.pill{background:#241820}input{border-color:rgba(255,143,179,.22)}
+.bat{background:#34222b}.t5{background:#34222b}
+.sheet{box-shadow:0 -8px 26px rgba(0,0,0,.45)}
+.hero{background:linear-gradient(135deg,#c24f78,#a8446a)}
+nav{background:#2a1c22;box-shadow:0 8px 28px rgba(0,0,0,.5)}nav button{color:#9a808b}
+nav button.fab{color:#2a0f1a;background:linear-gradient(180deg,#ff9fbd,#ff8fb3);box-shadow:0 10px 22px rgba(0,0,0,.5),0 0 0 5px var(--bg)}
+.dot{border-color:#2a1c22}#toast{background:#f6e9ee;color:#2a1c22}#rb{background:#46242f}
+.dy.fr{background:rgba(110,170,230,.45)}.dy.pp{background:rgba(240,130,160,.35)}
 .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.8)}
-.sheet{background:rgba(28,31,44,.66)}
-nav{box-shadow:var(--s),0 10px 30px rgba(0,0,0,.4)}
-.btn{background:linear-gradient(180deg,rgba(160,145,240,.62),rgba(124,108,218,.5));color:#f4f1ff;border-color:rgba(255,255,255,.28);box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)}
-.btn.out{background:rgba(255,190,175,.16);color:var(--tx);box-shadow:0 8px 20px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.18)}
-.btn.ins{background:linear-gradient(180deg,rgba(110,205,170,.5),rgba(80,170,135,.4));color:#dcfff0}
-input,.ck,.bat,.t5{background:rgba(255,255,255,.07)}
-.chip.on{background:linear-gradient(180deg,#7f70e0,#6558c8)}
-.seg button.on,nav button.on span{background:rgba(150,136,235,.35)}
-.dy.fr{background:rgba(110,170,230,.5)}.dy.pp{background:rgba(240,130,160,.4)}
-.dot{border-color:#13151e}
-#rb{background:rgba(120,60,85,.75)}
 }
 </style></head><body>
 <div id="app"></div><nav id="nav" hidden></nav><div id="toast" role="status"></div>
@@ -148,7 +149,7 @@ const me=()=>P.find(x=>x.id===U.id)||{name:""},pa=()=>P.find(x=>x.id!==U.id),nam
 const fcode=c=>(c||"").replace(/(.{4})(?=.)/g,"$1-");
 const ago=i=>{const m=Math.round((Date.now()-new Date(i))/6e4);return m<1?"baru saja":m<60?m+" menit lalu":m<1440?Math.round(m/60)+" jam lalu":Math.round(m/1440)+" hari lalu"};
 function toast(m){const t=$("#toast");t.textContent=m;t.className="on";clearTimeout(toast.t);toast.t=setTimeout(()=>t.className="",3200)}
-const APP_V="1.5";   // naikkan angka ini setiap kali kamu mengunggah pembaruan, supaya pengguna bisa melihat versinya berubah
+const APP_V="1.6";   // naikkan angka ini setiap kali kamu mengunggah pembaruan, supaya pengguna bisa melihat versinya berubah
 let DP=null;
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();DP=e});
@@ -195,7 +196,7 @@ function view(){const a=$("#app"),n=$("#nav");
  document.body.classList.toggle("hm",!!U&&!!C&&tab==="home"&&!FAV);
  if(!U){killMap();n.hidden=true;a.innerHTML=authH();return}
  if(!C){killMap();n.hidden=true;a.innerHTML=pairH();return}
- n.hidden=false;n.innerHTML=[["home","🗺️","Peta"],["haid","🌸","Haid"],["buy","🛒","Belanja"],["set","⚙️","Setelan"]].map(([k,i,l])=>`<button class="${tab===k?"on":""}" onclick="go('${k}')"><span>${i}</span>${l}${k==="haid"&&dotOn()?'<i class="dot"></i>':""}</button>`).join("");
+ n.hidden=false;n.innerHTML=[["home","🗺️","Peta"],["haid","🌸","Haid"],["buy","🛒","Belanja"],["set","⚙️","Setelan"]].map(([k,i,l])=>`<button class="${tab===k?"on":""}" onclick="go('${k}')"><span>${i}</span>${l}${k==="haid"&&dotOn()?'<i class="dot"></i>':""}</button>`).reduce((a,x,q)=>a+(q===2?'<button class="fab" aria-label="Tambah" onclick="qa()">＋</button>':"")+x,"");
  if(!PDL){PDL=3;loadPD()}
  if(tab==="home"&&!FAV){if(MAP&&a.contains(MAP.getContainer())){homeUpd();return}killMap();a.innerHTML=homeH();homeInit();return}
  killMap();a.innerHTML=({buy:buyH,pl:plH,set:setH,haid:haidH,home:favH})[tab]()}
@@ -242,6 +243,10 @@ function rbSet(){let e=$("#rb");const r=U&&C&&PDL===1&&!RBX?rem():null;
  if(!e){e=document.createElement("div");e.id="rb";document.body.appendChild(e)}
  e.innerHTML=r.t+'<button aria-label="Tutup" onclick="RBX=1;rbSet()">✕</button>';document.body.classList.add("hasrb")}
 const lateH=()=>{const r=rem();return r&&r.k==="late"?`<div class="card" style="background:var(--t3)">⚠️ ${r.t}. Jika berlanjut atau kamu khawatir, konsultasikan ke tenaga kesehatan.</div>`:""};
+function qa(){const e=$("#qa");if(e){e.remove();return}
+ const d=document.createElement("div");d.id="qa";d.onclick=ev=>{if(ev.target===d)qa()};
+ d.innerHTML='<div><b>Tambah cepat</b><button class="btn" onclick="qgo(1)">📍 Bagikan lokasi</button><button class="btn out" onclick="qgo(2)">🌸 Catat haid hari ini</button><button class="btn ins" onclick="qgo(3)">🛒 Tambah belanja</button></div>';document.body.appendChild(d)}
+function qgo(n){qa();if(n===1){go("home");setTimeout(share,60)}else if(n===2){go("haid");pick(ds(new Date()))}else{go("buy");setTimeout(()=>{const i=$("#app input");i&&i.focus()},80)}}
 async function setShare(v){if(await run(sb.from("period_share").upsert({user_id:U.id,enabled:v}))){PS.me=v;toast(v?"Dibagikan ke pasangan":"Berbagi dimatikan");view()}}
 function shareH(){if(RO())return`<div class="card"><small class="rl">${pv()}</small></div>`;const p=pa();
  return`<div class="card"><b>Berbagi dengan pasangan</b><small class="rl">${p?`Kalau dinyalakan, menu Haid ${esc(p.name)} akan menampilkan data yang sama dengan milikmu (hanya bisa dilihat, tidak bisa diubah). Bisa dimatikan kapan saja.`:"Hubungkan pasangan dulu untuk memakai fitur ini."}</small>${p?`<button class="btn${PS.me?" out":""}" onclick="setShare(${!PS.me})">${PS.me?"Berhenti berbagi":"Bagikan ke "+esc(p.name)}</button>`:""}</div>`}
@@ -267,7 +272,7 @@ function bdH(){const H=hstat(),t=ds(new Date());let a="Belum ada data. Tandai ha
   a=inP?`Haid hari ke-${cd}`:lt>0?`Terlambat ${lt} hari`:`Hari ke-${cd} siklus`;
   b=lt>0?`Perkiraan haid seharusnya ${fd(H.nx)}.`:`Haid berikutnya sekitar ${fd(H.nx)} (${-lt} hari lagi).`;
   if(t===H.ov)b+=" Hari ini perkiraan ovulasi.";else if(t>=H.fs&&t<=H.fe)b+=" Sedang masa subur (perkiraan)."}
- return lateH()+`<div class="card"><small>Status siklus${RO()?" · "+esc(pa().name):""}</small><div class="big">${a}</div><small>${b}</small>${RO()?"":`<button class="btn" onclick="quick()">Haid mulai hari ini</button><button class="btn out" onclick="pick('${t}')">Catat hari ini</button>`}</div>`+calH()+`<small class="rl">Prediksi masa haid, masa subur, dan ovulasi hanyalah estimasi, bukan kepastian. ${pv()}</small>`}
+ return lateH()+`<div class="card hero"><small>Status siklus${RO()?" · "+esc(pa().name):""}</small><div class="big">${a}</div><small>${b}</small>${RO()?"":`<button class="btn" onclick="quick()">Haid mulai hari ini</button><button class="btn out" onclick="pick('${t}')">Catat hari ini</button>`}</div>`+calH()+`<small class="rl">Prediksi masa haid, masa subur, dan ovulasi hanyalah estimasi, bukan kepastian. ${pv()}</small>`}
 const fd=x=>pd(x).toLocaleDateString("id-ID",{day:"numeric",month:"long"});
 function calH(){const[y,m]=HM.split("-").map(Number),n=new Date(y,m,0).getDate(),H=hstat(),t=ds(new Date());
  let g=["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(x=>`<b class="wd">${x}</b>`).join("")+"<i></i>".repeat((new Date(y,m-1,1).getDay()+6)%7);
