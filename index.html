@@ -113,7 +113,7 @@ const me=()=>P.find(x=>x.id===U.id)||{name:""},pa=()=>P.find(x=>x.id!==U.id),nam
 const fcode=c=>(c||"").replace(/(.{4})(?=.)/g,"$1-");
 const ago=i=>{const m=Math.round((Date.now()-new Date(i))/6e4);return m<1?"baru saja":m<60?m+" menit lalu":m<1440?Math.round(m/60)+" jam lalu":Math.round(m/1440)+" hari lalu"};
 function toast(m){const t=$("#toast");t.textContent=m;t.className="on";clearTimeout(toast.t);toast.t=setTimeout(()=>t.className="",3200)}
-const APP_V="1.8";   // naikkan angka ini setiap kali kamu mengunggah pembaruan, supaya pengguna bisa melihat versinya berubah
+const APP_V="1.9";   // naikkan angka ini setiap kali kamu mengunggah pembaruan, supaya pengguna bisa melihat versinya berubah
 let DP=null;
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();DP=e});
@@ -154,7 +154,7 @@ addEventListener("focusout",()=>{if(pend)setTimeout(refresh,300)});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&C)refresh()});
 
 function view(){const a=$("#app"),n=$("#nav");
- if(!U){PD=[];PDP=[];PDL=0;PS={me:false,pt:false};SEEN=0;RBX=0}
+ if(!U){PD=[];PDP=[];PDL=0;PS={me:false,pt:false};SEEN=0;RBX=0;liveStop();AC={};ACL=0}
  if(tab==="haid"&&PDL===1)SEEN=1;
  rbSet();
  document.body.classList.toggle("hm",!!U&&!!C&&tab==="home"&&!FAV);
@@ -162,6 +162,7 @@ function view(){const a=$("#app"),n=$("#nav");
  if(!C){killMap();n.hidden=true;a.innerHTML=pairH();return}
  n.hidden=false;n.innerHTML=[["home",I("map"),"Peta"],["haid",I("drop"),"Haid"],["buy",I("cart"),"Belanja"],["set",I("sliders"),"Setelan"]].map(([k,i,l])=>`<button class="${tab===k?"on":""}" onclick="go('${k}')"><span>${i}</span>${l}${k==="haid"&&dotOn()?'<i class="dot"></i>':""}</button>`).reduce((a,x,q)=>a+(q===2?'<button class="fab" aria-label="Tambah" onclick="qa()">${I("plus",28)}</button>':"")+x,"");
  if(!PDL){PDL=3;loadPD()}
+ if(!ACL){ACL=1;loadAct()}
  if(tab==="buy"&&BUM!==M){BUM=M;loadBud()}
  if(tab==="buy"&&(BT==="trx"||BT==="stat")&&!BTL){BTL=1;loadTR()}
  if(tab==="home"&&!FAV){if(MAP&&a.contains(MAP.getContainer())){homeUpd();return}killMap();a.innerHTML=homeH();homeInit();return}
@@ -190,14 +191,17 @@ function fit(q0){if(!MAP)return;const q=ptsNow();if(!q.length){if(!q0)toast("Bel
 function rute(){const p=pa(),t=p&&stOf(p.id);if(!t||t.lat==null){toast("Pasanganmu belum membagikan lokasi");return}open(`https://www.google.com/maps/dir/?api=1&destination=${t.lat},${t.lng}`,"_blank","noopener")}
 async function segarkan(){await loadAll();view();toast("Diperbarui")}
 function sheetH(){const p=pa(),t=p&&stOf(p.id),m=stOf(U.id);let h='<i class="gr"></i>';
- h+=p?`<div class="rw"><div class="av pt sm">${ini(p.name)}</div><div class="mid"><b><i class="sd" style="background:${t&&Date.now()-new Date(t.updated_at)<18e5?"#8FD5B0":t?"var(--acc)":"#E4D7DB"}"></i>${esc(p.name)}</b><small>${t?"Dibagikan "+ago(t.updated_at)+(t.battery==null?"":" · "+(t.charging?"⚡ ":"🔋 ")+t.battery+"%"):"Belum membagikan lokasi"}</small></div></div>`
- :`<div class="rw"><div class="av me sm">${ini(me().name)}</div><div class="mid"><b>Menunggu pasangan</b><small>Berikan kode ini ke pasanganmu:</small></div></div><div class="code">${esc(fcode(CODE))}</div><small>Kode tidak bisa dipakai lagi setelah pasanganmu bergabung.</small>`;
- return h+`<div class="tl" style="margin-top:12px"><button class="t1" id="shb" onclick="share()"><span>${I("pin")}</span>Bagikan</button><button class="t2" onclick="fit()"><span>${I("target")}</span>Pusatkan</button><button class="t3" onclick="rute()"><span>${I("nav")}</span>Rute</button><button class="t4" onclick="FAV=1;view()"><span>${I("star")}</span>Favorit</button><button class="t5" onclick="unshare()"><span>${I("trash")}</span>Hapus</button></div><small class="rl">${m?"Terakhir kamu bagikan "+ago(m.updated_at)+". ":""}Lokasi dan baterai hanya dikirim saat kamu menekan Bagikan; Hapus menghapus lokasimu.</small><small class="rl">Peta © OpenStreetMap</small>`}
+ if(p){const on=t&&Date.now()-new Date(t.updated_at)<6e5,pn=t?pnOf(t):"",both=t&&m&&t.lat!=null&&m.lat!=null,dk=both?hav([m.lat,m.lng],[t.lat,t.lng]):null,mt=both?etaOf([m.lat,m.lng],[t.lat,t.lng]):null;
+  h+=`<div class="rw"><div class="av pt sm">${ini(p.name)}</div><div class="mid"><b><i class="sd" style="background:${on?"#8FD5B0":t?"var(--acc)":"#E4D7DB"}"></i>${esc(p.name)}${AC[p.id]?" · "+esc(AC[p.id]):""}</b><small>${t?(on?"Online":"Offline")+" · diperbarui "+ago(t.updated_at)+(t.battery==null?"":" · "+(t.charging?"⚡ ":"🔋 ")+t.battery+"%"):"Belum membagikan lokasi"}</small>${pn?`<small>${esc(pn)}</small>`:""}${dk!=null?`<small>${kmT(dk)}${mt?" · ≈ "+(mt<60?mt+" menit":Math.floor(mt/60)+" j "+mt%60+" mnt")+" berkendara":""}</small>`:""}</div></div>`}
+ else h+=`<div class="rw"><div class="av me sm">${ini(me().name)}</div><div class="mid"><b>Menunggu pasangan</b><small>Berikan kode ini ke pasanganmu:</small></div></div><div class="code">${esc(fcode(CODE))}</div><small>Kode tidak bisa dipakai lagi setelah pasanganmu bergabung.</small>`;
+ return h+`<div class="tl" style="margin-top:12px"><button class="t1" id="shb" onclick="share()"><span>${I("pin")}</span>Bagikan</button><button class="t2" onclick="fit()"><span>${I("target")}</span>Pusatkan</button><button class="t3" onclick="rute()"><span>${I("nav")}</span>Rute</button><button class="t4" onclick="FAV=1;view()"><span>${I("star")}</span>Favorit</button><button class="t5" onclick="unshare()"><span>${I("trash")}</span>Hapus</button></div>`
+ +`<button class="chip${LV?" on":""}" style="margin-top:12px" onclick="liveToggle()">Berbagi langsung: ${LV?"aktif":"mati"}</button><small class="rl" style="margin:12px 0 0">Statusmu</small><div class="bs">${ACTS.map(a=>`<button class="chip${AC[U.id]===a?" on":""}" onclick="setAct('${a}')">${a}</button>`).join("")}</div>`
+ +`<small class="rl">${m?"Terakhir kamu bagikan "+ago(m.updated_at)+". ":""}Lokasi dan baterai hanya dikirim saat kamu menekan Bagikan atau menyalakan berbagi langsung. Berbagi langsung berhenti saat app ditutup. Hapus menghapus lokasimu.</small><small class="rl">Peta © OpenStreetMap</small>`}
 function homeUpd(){$("#sh").innerHTML=sheetH();mapUpd()}
 const IC={menu:'<path d="M4 7h16M4 12h16M4 17h10"/>',bell:'<path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/>',back:'<path d="M15 5l-7 7 7 7"/>',map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',cart:'<path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1"/><circle cx="17" cy="19.5" r="1"/>',sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',plus:'<path d="M12 5v14M5 12h14"/>',pin:'<path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',target:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',nav:'<path d="M4 11l16-7-7 16-2-7z"/>',star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/>',refresh:'<path d="M20 11a8 8 0 0 0-14-4M4 4v4h4M4 13a8 8 0 0 0 14 4M20 20v-4h-4"/>'};
 const I=(n,z=22)=>`<svg class="i" width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
 const bd=()=>dotOn()?'<i class="dot"></i>':"";
-function bell(){if(rem())go("haid");else toast("Tidak ada pengingat")}
+function bell(){if(batMsg())go("home");else if(rem())go("haid");else toast("Tidak ada pengingat")}
 const tbar=b=>`<div class="tb"><button class="ib" aria-label="${b?"Kembali":"Menu"}" onclick="${b||"go('set')"}">${I(b?"back":"menu")}</button><span class="sp"></span><button class="ib" aria-label="Pengingat" onclick="bell()">${I("bell")}${bd()}</button></div>`;
 let FAV=0,PD=[],PDL=0,HT="home",HM=ym(new Date()),HD="",DR=null;
 const SY=["Kram perut","Nyeri pinggang","Sakit kepala","Payudara sensitif","Jerawat","Perut kembung","Kelelahan","Mual","Nafsu makan berubah","Gejala PMS"],MD=["😊 Bahagia","😢 Sedih","😠 Marah","😰 Cemas","😖 Stres","😴 Lelah","😌 Tenang"],FL=["Sedikit","Sedang","Banyak"],CL=["Merah terang","Merah tua","Cokelat","Merah muda"];
@@ -209,10 +213,10 @@ function rem(){const H=hstat(),t=ds(new Date());if(!H.last||PX().some(x=>x.perio
  if(lt>0)return{k:"late",t:w+"haid terlambat "+lt+" hari dari perkiraan"};
  if(-lt<=3)return{k:"soon",t:w+"perkiraan haid "+(lt===0?"dimulai hari ini":(-lt)+" hari lagi")};return null}
 const dotOn=()=>PDL===1&&!SEEN&&!!rem();
-function rbSet(){let e=$("#rb");const r=U&&C&&PDL===1&&!RBX?rem():null;
- if(!r||r.k!=="soon"){if(e)e.remove();document.body.classList.remove("hasrb");return}
+function rbSet(){let e=$("#rb");const r=U&&C&&PDL===1&&!RBX?rem():null,bm=U&&C&&!RBX?batMsg():null,mm2=bm||(r&&r.k==="soon"?r.t:null);
+ if(!mm2){if(e)e.remove();document.body.classList.remove("hasrb");return}
  if(!e){e=document.createElement("div");e.id="rb";document.body.appendChild(e)}
- e.innerHTML=r.t+'<button aria-label="Tutup" onclick="RBX=1;rbSet()">✕</button>';document.body.classList.add("hasrb")}
+ e.innerHTML=mm2+'<button aria-label="Tutup" onclick="RBX=1;rbSet()">✕</button>';document.body.classList.add("hasrb")}
 const lateH=()=>{const r=rem();return r&&r.k==="late"?`<div class="card" style="background:var(--t3)">⚠️ ${r.t}. Jika berlanjut atau kamu khawatir, konsultasikan ke tenaga kesehatan.</div>`:""};
 function qa(){const e=$("#qa");if(e){e.remove();return}
  const d=document.createElement("div");d.id="qa";d.onclick=ev=>{if(ev.target===d)qa()};
@@ -267,6 +271,13 @@ async function tgl(id){const x=IT.find(i=>i.id===id);if(!x)return;if(!x.done){by
 async function cp(){const[y,m]=M.split("-").map(Number),r=await run(sb.from("shopping_items").select("name,qty,unit,est_price,category,priority,note").eq("month",ym(new Date(y,m-2,1))));if(!r)return;
  const have=new Set(IT.map(x=>x.name.toLowerCase())),rows=r.data.filter(x=>!have.has(x.name.toLowerCase())).map(x=>({...x,couple_id:C,month:M}));
  if(!rows.length)return toast("Tidak ada barang baru untuk disalin");if(await run(sb.from("shopping_items").insert(rows))){await loadAll();view()}}
+const GC={},ET={},ACTS=["Tidur","Bekerja","Bepergian","Makan","Santai"];let AC={},ACL=0,ACH=null;
+function pnOf(t){if(!t||t.lat==null)return"";const f=PL.filter(x=>x.lat!=null).map(x=>[x,hav([x.lat,x.lng],[t.lat,t.lng])]).sort((a,b)=>a[1]-b[1])[0];if(f&&f[1]<.15)return"Di "+f[0].name;
+ const k=t.lat.toFixed(3)+","+t.lng.toFixed(3);if(GC[k]===undefined){GC[k]="";fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&accept-language=id&lat=${t.lat}&lon=${t.lng}`).then(r=>r.json()).then(j=>{GC[k]=(j.display_name||"").split(",").slice(0,2).join(",").trim();if(MAP&&$("#sh"))homeUpd()}).catch(()=>{})}return GC[k]}
+function etaOf(a,b){const k=[a,b].map(x=>x[0].toFixed(3)+","+x[1].toFixed(3)).join("|");if(ET[k]===undefined){ET[k]=null;fetch(`https://router.project-osrm.org/route/v1/driving/${a[1]},${a[0]};${b[1]},${b[0]}?overview=false`).then(r=>r.json()).then(j=>{const d=j.routes&&j.routes[0];if(d){ET[k]=Math.max(1,Math.round(d.duration/60));if(MAP&&$("#sh"))homeUpd()}}).catch(()=>{})}return ET[k]}
+function batMsg(){const p=pa(),t=p&&stOf(p.id);return t&&t.battery!=null&&t.battery<=20&&!t.charging&&Date.now()-new Date(t.updated_at)<108e5?`Baterai ${esc(p.name)} tinggal ${t.battery}% (${ago(t.updated_at)})`:null}
+async function loadAct(){const r=await sb.from("member_state").select("*");if(r.error)return;AC={};(r.data||[]).forEach(x=>{if(x.activity)AC[x.user_id]=x.activity});if(!ACH)ACH=sb.channel("act").on("postgres_changes",{event:"*",schema:"public",table:"member_state"},loadAct).subscribe();if(tab==="home")view()}
+async function setAct(a){const v=AC[U.id]===a?null:a;if(await run(sb.from("member_state").upsert({user_id:U.id,couple_id:C,activity:v,updated_at:new Date().toISOString()}))){if(v)AC[U.id]=v;else delete AC[U.id];view()}}
 async function setShare(v){if(await run(sb.from("period_share").upsert({user_id:U.id,enabled:v}))){PS.me=v;toast(v?"Dibagikan ke pasangan":"Berbagi dimatikan");view()}}
 function shareH(){if(RO())return`<div class="card"><small class="rl">${pv()}</small></div>`;const p=pa();
  return`<div class="card"><b>Berbagi dengan pasangan</b><small class="rl">${p?`Kalau dinyalakan, menu Haid ${esc(p.name)} akan menampilkan data yang sama dengan milikmu (hanya bisa dilihat, tidak bisa diubah). Bisa dimatikan kapan saja.`:"Hubungkan pasangan dulu untuk memakai fitur ini."}</small>${p?`<button class="btn${PS.me?" out":""}" onclick="setShare(${!PS.me})">${PS.me?"Berhenti berbagi":"Bagikan ke "+esc(p.name)}</button>`:""}</div>`}
@@ -329,7 +340,7 @@ function sehatH(){const H=hstat(),t=ds(new Date()),sd=H.cy.length>1?Math.sqrt(av
  if(H.last&&t>=H.fs&&t<=H.fe)o.push("Hari ini termasuk perkiraan masa subur.");
  if(!o.length)o.push(H.st.length<3?"Data belum cukup. Prediksi makin baik setelah 3 siklus tercatat.":"Belum ada hal yang perlu diperhatikan dari data yang tercatat.");
  return`<div class="card"><b>Insight</b>${o.map(x=>`<p>${x}</p>`).join("")}<small class="rl">Ini estimasi dari data yang dicatat, bukan diagnosis.</small></div>`+shareH()}
-const homeH=()=>`<div id="map"></div><div class="top"><button class="ib" aria-label="Menu" onclick="go('set')">${I("menu")}</button><div class="pill">Halo, ${esc(me().name)}</div><button class="ib" aria-label="Segarkan" onclick="segarkan()">${I("refresh")}</button><button class="ib" aria-label="Pengingat" onclick="bell()">${I("bell")}${bd()}</button></div><div class="sheet" id="sh"></div>`;
+const homeH=()=>`<div id="map"></div><div class="top"><button class="ib" aria-label="Menu" onclick="go('set')">${I("menu")}</button><div class="pill">Halo, ${esc(me().name)}${LV?'<i class="sd" style="background:#e5484d;margin:0 0 0 8px"></i>':""}</div><button class="ib" aria-label="Segarkan" onclick="segarkan()">${I("refresh")}</button><button class="ib" aria-label="Pengingat" onclick="bell()">${I("bell")}${bd()}</button></div><div class="sheet" id="sh"></div>`;
 function homeInit(){if(window.L){MAP=L.map("map",{zoomControl:false,attributionControl:false}).setView([-2.5,118],5);
  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(MAP);MG=L.layerGroup().addTo(MAP);setTimeout(()=>MAP.invalidateSize(),0)}
  else $("#map").innerHTML='<div class="em">Peta butuh koneksi internet.</div>';
@@ -353,9 +364,15 @@ function geo(ok){if(!navigator.geolocation)return toast("Browser ini tidak mendu
 function pgeo(){geo(p=>{PG=[p.coords.latitude,p.coords.longitude];$("#pgs").textContent="Lokasi tersimpan ("+PG[0].toFixed(4)+", "+PG[1].toFixed(4)+")"})}
 async function addP(){const n=$("#pn").value.trim();if(!n)return;if(await run(sb.from("places").insert({couple_id:C,name:n.slice(0,60),note:$("#pt").value.trim().slice(0,200),lat:PG?PG[0]:null,lng:PG?PG[1]:null}))){PG=null;await loadAll();view()}}
 async function delP(id){if(await run(sb.from("places").delete().eq("id",id))){await loadAll();view()}}
-function share(){geo(async p=>{let b=null,c=null;try{const bt=await navigator.getBattery();b=Math.round(bt.level*100);c=bt.charging}catch(e){}
- if(await run(sb.from("status").upsert({user_id:U.id,couple_id:C,battery:b,charging:c,lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,updated_at:new Date().toISOString()}))){await loadAll();view();toast(b==null?"Lokasi dibagikan (baterai tidak terbaca di browser ini)":"Lokasi dan baterai dibagikan")}})}
-async function unshare(){if(await run(sb.from("status").delete().eq("user_id",U.id))){await loadAll();view();toast("Lokasimu sudah dihapus")}}
+async function push(p,q){let b=null,c=null;try{const bt=await navigator.getBattery();b=Math.round(bt.level*100);c=bt.charging}catch(e){}
+ if(await run(sb.from("status").upsert({user_id:U.id,couple_id:C,battery:b,charging:c,lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,updated_at:new Date().toISOString()}))){await loadAll();view();if(!q)toast(b==null?"Lokasi dibagikan (baterai tidak terbaca di browser ini)":"Lokasi dan baterai dibagikan")}}
+function share(){geo(p=>push(p))}
+let LV=0,LW=null,LT=0;
+function liveStop(){if(LV){navigator.geolocation.clearWatch(LW);LV=0}}
+function liveToggle(){if(LV){liveStop();toast("Berbagi langsung dimatikan");view();return}
+ if(!navigator.geolocation)return toast("Browser ini tidak mendukung lokasi");
+ LV=1;LT=0;LW=navigator.geolocation.watchPosition(p=>{if(Date.now()-LT<30000)return;LT=Date.now();push(p,1)},e=>{liveStop();toast("Lokasi gagal: "+e.message);view()},{enableHighAccuracy:true,maximumAge:10000});toast("Berbagi langsung aktif selama app terbuka");view()}
+async function unshare(){liveStop();if(await run(sb.from("status").delete().eq("user_id",U.id))){await loadAll();view();toast("Lokasimu sudah dihapus")}}
 init();
 </script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body></html>
