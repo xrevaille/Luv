@@ -104,7 +104,44 @@ nav button.fab.lit{background:var(--pri)}.fab.lit svg{fill:#fff}.fab.lit b{color
 #qa>div{max-height:78vh;overflow:auto}.lc{background:linear-gradient(135deg,#F9C6D2,#FBDCCB);border-radius:24px;padding:16px;margin-bottom:14px;text-align:center}
 .lc small{display:block;color:#5d4a51}.lc .dr{margin-top:10px}.lc summary{font-size:12.5px;font-weight:600;color:#8c3f5c;margin-top:8px;cursor:pointer}
 .bs{scrollbar-width:none}.bs::-webkit-scrollbar{display:none}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#pals{position:absolute;z-index:4;top:calc(env(safe-area-inset-top) + 4px);left:50%;transform:translateX(-50%);width:84px;border:0;background:none;padding:0}
+#pals:active{transform:translateX(-50%) scale(.94)}#pals.map{position:fixed;top:auto;left:auto;right:22px;transform:none}#pals.map:active{transform:scale(.94)}
+.hasrb #pals:not(.map){top:calc(env(safe-area-inset-top) + 32px)}#pals svg{display:block;width:100%;overflow:visible}
+#pals .p1,#pals .p2{transform-box:fill-box;transform-origin:bottom center;animation:bob 2.4s ease-in-out infinite}#pals .p2{animation-delay:.5s}
+#pals .ey{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}#pals .h,#pals .z{opacity:0}
+#pals.hop .p1{animation:hop .6s 2}#pals.hop .p2{animation:hop .6s .15s 2}
+#pals.love .p1{animation:lean 2s}#pals.love .p2{animation:leanr 2s}#pals.love .h{animation:rise 2s}
+#pals.sway .p1,#pals.sway .p2{animation:sway .7s ease-in-out 3}
+#pals.sleep .ey{animation:none;transform:scaleY(.15)}#pals.sleep .p1,#pals.sleep .p2{animation-duration:4.5s}#pals.sleep .z{opacity:1;animation:zz 2s ease-in-out infinite}
+.bub{position:absolute;left:50%;top:100%;transform:translateX(-50%) scale(.6);opacity:0;pointer-events:none;white-space:nowrap;background:#fff;color:var(--tx);box-shadow:var(--s);border-radius:99px;padding:5px 11px;font-size:12px;font-weight:700;transition:.25s}
+.bub.on{opacity:1;transform:translateX(-50%) scale(1)}#pals.map .bub{top:auto;bottom:100%;left:auto;right:0;transform:scale(.6)}#pals.map .bub.on{transform:scale(1)}
+.fly{position:fixed;z-index:20;pointer-events:none;font-style:normal;font-size:20px;animation:fly 1.3s ease-out both}
+button{transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,background-color .2s}
+#app.enter>:where(:not(#map)){animation:up .4s both}#app.enter>:nth-child(3){animation-delay:.05s}#app.enter>:nth-child(4){animation-delay:.1s}#app.enter>:nth-child(n+5){animation-delay:.15s}
+#app.enter>.sheet{animation:sheetUp .45s cubic-bezier(.22,1,.36,1)}
+#qa>div{animation:up .3s cubic-bezier(.34,1.56,.64,1)}#ov>div{animation:sheetUp .35s cubic-bezier(.22,1,.36,1)}
+nav button.pop span{animation:pop .45s}.dot{animation:pulse 1.4s infinite}
+.fab.lit svg{animation:beat 1.6s infinite}.fab:not(.lit) svg{animation:wig 4s infinite}
+.hero::before{animation:float 3s ease-in-out infinite}.hero::after{animation:breathe 5s ease-in-out infinite}.em::before{animation:float 3s ease-in-out infinite}
+.ck[aria-pressed=true]{animation:pop .4s}
+.hero .big{padding-right:64px}
+@keyframes bob{50%{transform:scale(1.04,.94)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes hop{30%{transform:translateY(-11px) scale(.95,1.07)}65%{transform:scale(1.09,.89)}}
+@keyframes lean{30%,70%{transform:rotate(13deg)}}@keyframes leanr{30%,70%{transform:rotate(-13deg)}}
+@keyframes rise{0%{opacity:0}30%{opacity:1}100%{opacity:0;translate:0 -18px}}
+@keyframes sway{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes zz{50%{translate:0 -5px;opacity:.4}}
+@keyframes up{from{opacity:0;translate:0 16px}}
+@keyframes sheetUp{from{translate:0 100%}}
+@keyframes pop{40%{translate:0 -3px;scale:1.22}}
+@keyframes pulse{50%{scale:1.35}}
+@keyframes beat{0%,40%,100%{scale:1}12%,26%{scale:1.14}}
+@keyframes wig{0%,82%,100%{rotate:0deg}86%{rotate:-13deg}91%{rotate:11deg}96%{rotate:-5deg}}
+@keyframes float{50%{translate:0 -6px;rotate:8deg}}
+@keyframes breathe{50%{scale:1.16}}
+@keyframes fly{from{opacity:1}to{opacity:0;transform:translate(var(--x),-130px) rotate(var(--r)) scale(1.3)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style></head><body>
 <div id="app"></div><nav id="nav" hidden></nav><div id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -119,12 +156,12 @@ const me=()=>P.find(x=>x.id===U.id)||{name:""},pa=()=>P.find(x=>x.id!==U.id),nam
 const fcode=c=>(c||"").replace(/(.{4})(?=.)/g,"$1-");
 const ago=i=>{const m=Math.round((Date.now()-new Date(i))/6e4);return m<1?"baru saja":m<60?m+" menit lalu":m<1440?Math.round(m/60)+" jam lalu":Math.round(m/1440)+" hari lalu"};
 function toast(m){const t=$("#toast");t.textContent=m;t.className="on";clearTimeout(toast.t);toast.t=setTimeout(()=>t.className="",3200)}
-const APP_V="2.0";   // naikkan angka ini setiap kali kamu mengunggah pembaruan, supaya pengguna bisa melihat versinya berubah
+const APP_V="2.1";   // naikkan angka ini setiap kali kamu mengunggah pembaruan, supaya pengguna bisa melihat versinya berubah
 let DP=null;
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();DP=e});
 addEventListener("appinstalled",()=>{DP=null;document.querySelectorAll(".ins").forEach(x=>x.remove())});
-const appH=()=>`<div class="card"><b>Aplikasi</b>${standalone()?"":'<button class="btn ins" onclick="pasang()">Pasang aplikasi</button>'}<button class="btn out" onclick="perbarui()">Perbarui aplikasi</button><small class="rl">Versi ${APP_V}. Tekan "Perbarui aplikasi" kalau ada pembaruan.</small></div>`;
+const appH=()=>`<div class="card"><b>Aplikasi</b>${standalone()?"":'<button class="btn ins" onclick="pasang()">Pasang aplikasi</button>'}<button class="btn out" onclick="perbarui()">Perbarui aplikasi</button><button class="chip" style="margin-top:12px" onclick="palsToggle()">Maskot: ${HIDE?"sembunyi":"tampil"}</button><small class="rl">Versi ${APP_V}. Tekan "Perbarui aplikasi" kalau ada pembaruan.</small></div>`;
 async function pasang(){
  if(DP){const d=DP;DP=null;d.prompt();const r=await d.userChoice;if(r.outcome==="accepted")toast("Aplikasi dipasang");return}
  toast(/iphone|ipad|ipod/i.test(navigator.userAgent)?"Ketuk tombol Bagikan, lalu Tambah ke Layar Utama":"Ketuk ⋮ di browser, lalu pilih Pasang aplikasi")}
@@ -162,7 +199,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&C)refresh
 function view(){const a=$("#app"),n=$("#nav");
  if(!U){PD=[];PDP=[];PDL=0;PS={me:false,pt:false};SEEN=0;RBX=0;liveStop();AC={};ACL=0;SD=new Set();LS="";LL=0;LE=0}
  if(tab==="haid"&&PDL===1)SEEN=1;
- rbSet();
+ rbSet();queueMicrotask(palsPos);
  document.body.classList.toggle("hm",!!U&&!!C&&tab==="home"&&!FAV);
  if(!U){killMap();n.hidden=true;a.innerHTML=authH();return}
  if(!C){killMap();n.hidden=true;a.innerHTML=pairH();return}
@@ -174,7 +211,7 @@ function view(){const a=$("#app"),n=$("#nav");
  if(tab==="buy"&&(BT==="trx"||BT==="stat")&&!BTL){BTL=1;loadTR()}
  if(tab==="home"&&!FAV){if(MAP&&a.contains(MAP.getContainer())){homeUpd();return}killMap();a.innerHTML=homeH();homeInit();return}
  killMap();a.innerHTML=tbar(tab==="home"?"FAV=0;view()":"")+({buy:buyH,pl:plH,set:setH,haid:haidH,home:favH})[tab]()}
-function go(t){tab=t;FAV=0;cf=0;if(t==="haid"&&PDL===1)loadPD();view()}
+function go(t){tab=t;FAV=0;cf=0;if(t==="haid"&&PDL===1)loadPD();view();enter()}
 
 const authH=()=>`<div class="pg">Berdua</div><div class="card"><b>Masuk atau daftar</b><small class="rl">Untuk dua orang yang sama-sama setuju berbagi daftar dan, saat kamu menekan tombolnya, lokasi.</small><label for="nm">Nama panggilan (untuk daftar)</label><input id="nm" autocomplete="nickname"><label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="pw">Kata sandi</label><input id="pw" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter"><button class="btn" onclick="login()">Masuk</button><button class="btn out" onclick="signup()">Daftar akun baru</button></div>${appH()}`;
 const pairH=()=>`<div class="pg">Hubungkan</div><div class="card"><b>Buat kode pasangan</b><small class="rl">Kamu membuat kode, lalu pasanganmu memasukkannya di HP-nya.</small><button class="btn" onclick="mk()">Buat kode</button></div><div class="card"><b>Punya kode?</b><label for="kd">Kode dari pasanganmu</label><input id="kd" autocapitalize="characters" autocomplete="off" placeholder="ABCD-EF01-2345"><small class="rl">Dengan bergabung, kalian berdua setuju berbagi daftar belanja, tempat favorit, dan lokasi yang kamu bagikan sendiri.</small><button class="btn out" onclick="jn()">Gabung</button></div><button class="btn out" onclick="logout()">Keluar</button>`;
@@ -204,7 +241,7 @@ function sheetH(){const p=pa(),t=p&&stOf(p.id),m=stOf(U.id);let h='<i class="gr"
  return h+`<div class="tl" style="margin-top:12px"><button class="t1" id="shb" onclick="share()"><span>${I("pin")}</span>Bagikan</button><button class="t2" onclick="fit()"><span>${I("target")}</span>Pusatkan</button><button class="t3" onclick="rute()"><span>${I("nav")}</span>Rute</button><button class="t4" onclick="FAV=1;view()"><span>${I("star")}</span>Favorit</button><button class="t5" onclick="unshare()"><span>${I("trash")}</span>Hapus</button></div>`
  +`<button class="chip${LV?" on":""}" style="margin-top:12px" onclick="liveToggle()">Berbagi langsung: ${LV?"aktif":"mati"}</button><small class="rl" style="margin:12px 0 0">Statusmu</small><div class="bs">${ACTS.map(a=>`<button class="chip${AC[U.id]===a?" on":""}" onclick="setAct('${a}')">${a}</button>`).join("")}</div>`
  +`<small class="rl">${m?"Terakhir kamu bagikan "+ago(m.updated_at)+". ":""}Lokasi dan baterai hanya dikirim saat kamu menekan Bagikan atau menyalakan berbagi langsung. Berbagi langsung berhenti saat app ditutup. Hapus menghapus lokasimu.</small><small class="rl">Peta © OpenStreetMap</small>`}
-function homeUpd(){$("#sh").innerHTML=sheetH();mapUpd()}
+function homeUpd(){$("#sh").innerHTML=sheetH();mapUpd();queueMicrotask(palsPos)}
 const IC={menu:'<path d="M4 7h16M4 12h16M4 17h10"/>',bell:'<path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/>',back:'<path d="M15 5l-7 7 7 7"/>',map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',cart:'<path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1"/><circle cx="17" cy="19.5" r="1"/>',sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',plus:'<path d="M12 5v14M5 12h14"/>',pin:'<path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',target:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',nav:'<path d="M4 11l16-7-7 16-2-7z"/>',star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/>',refresh:'<path d="M20 11a8 8 0 0 0-14-4M4 4v4h4M4 13a8 8 0 0 0 14 4M20 20v-4h-4"/>'};
 const I=(n,z=22)=>`<svg class="i" width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
 const bd=()=>dotOn()?'<i class="dot"></i>':"";
@@ -272,7 +309,7 @@ async function bfSave(){const n=$("#fn").value.trim();if(!n)return toast("Isi na
 async function bfDel(b){if(!b.dataset.s){b.dataset.s=1;b.textContent="Tekan lagi untuk menghapus";return}if(await run(sb.from("shopping_items").delete().eq("id",EI))){bfClose();BTL=0;await loadAll();view()}}
 function byOpen(id){const x=IT.find(i=>i.id===id);if(!x)return;BY=id;mkov(`<b>Catat pembelian</b><small class="rl">${esc(x.name)}</small><label>Harga aktual total, Rp</label><input id="ya" inputmode="numeric" value="${x.est_price??""}"><div class="g2"><div><label>Jumlah aktual</label><input id="yq" value="${esc(x.qty||"")}" maxlength="12"></div><div><label>Tanggal</label><input id="yd" type="date" value="${ds(new Date())}"></div></div><label>Nama toko (opsional)</label><input id="ys" maxlength="40"><button class="btn" onclick="bySave()">Tandai dibeli</button><button class="btn out" onclick="bySave(1)">Tandai tanpa harga</button>`)}
 async function bySave(skip){const d=$("#yd").value||ds(new Date()),t=d===ds(new Date())?new Date():new Date(d+"T12:00:00");
- if(await run(sb.from("shopping_items").update({done:true,done_by:U.id,actual_price:skip?null:num($("#ya").value),actual_qty:$("#yq").value.trim()||null,shop:$("#ys").value.trim()||null,bought_at:t.toISOString()}).eq("id",BY))){bfClose();BTL=0;await loadAll();view()}}
+ if(await run(sb.from("shopping_items").update({done:true,done_by:U.id,actual_price:skip?null:num($("#ya").value),actual_qty:$("#yq").value.trim()||null,shop:$("#ys").value.trim()||null,bought_at:t.toISOString()}).eq("id",BY))){burst($("#ov .btn"));bfClose();BTL=0;await loadAll();view()}}
 async function tgl(id){const x=IT.find(i=>i.id===id);if(!x)return;if(!x.done){byOpen(id);return}
  if(await run(sb.from("shopping_items").update({done:false,done_by:null,actual_price:null,actual_qty:null,shop:null,bought_at:null}).eq("id",id))){BTL=0;await loadAll();view()}}
 async function cp(){const[y,m]=M.split("-").map(Number),r=await run(sb.from("shopping_items").select("name,qty,unit,est_price,category,priority,note").eq("month",ym(new Date(y,m-2,1))));if(!r)return;
@@ -294,7 +331,7 @@ async function loadLove(){const[a,b]=await Promise.all([sb.from("share_days").se
  LE=0;SD=new Set((a.data||[]).map(x=>x.day));LS=b.data?b.data.start_date:"";
  if(!LCH)LCH=sb.channel("love").on("postgres_changes",{event:"*",schema:"public",table:"share_days"},loadLove).on("postgres_changes",{event:"*",schema:"public",table:"couple_love"},loadLove).subscribe();
  if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName))view()}
-async function markDay(){const d=ds(new Date());if(!C||SD.has(d))return;const r=await sb.from("share_days").upsert({couple_id:C,day:d},{onConflict:"couple_id,day",ignoreDuplicates:true});if(r.error)return;SD.add(d);view();toast("Streak "+streak()+" hari")}
+async function markDay(){const d=ds(new Date());if(!C||SD.has(d))return;const r=await sb.from("share_days").upsert({couple_id:C,day:d},{onConflict:"couple_id,day",ignoreDuplicates:true});if(r.error)return;SD.add(d);view();burst($("button.fab"));toast("Streak "+streak()+" hari")}
 function since(x){const a=pd(x),t=pd(ds(new Date())),at=k=>new Date(a.getFullYear(),a.getMonth()+k,Math.min(a.getDate(),new Date(a.getFullYear(),a.getMonth()+k+1,0).getDate()));
  let m=(t.getFullYear()-a.getFullYear())*12+t.getMonth()-a.getMonth();if(at(m)>t)m--;return{y:Math.floor(m/12),m:m%12,d:Math.round((t-at(m))/864e5)}}
 function loveH(){if(LE)return'<div class="lc"><small>Jalankan schema-streak.sql di Supabase untuk mengaktifkan love counter dan streak.</small></div>';
@@ -304,6 +341,20 @@ function loveH(){if(LE)return'<div class="lc"><small>Jalankan schema-streak.sql 
  else h+=`<b>Kapan kalian mulai bersama?</b>${inp}`;
  return h+`<small class="rl">Streak ${streak()} hari. ${on?"Sudah menyala untuk hari ini.":"Bagikan lokasi sekali hari ini untuk menyalakannya."}</small></div>`}
 async function saveLove(){const v=$("#ls").value;if(!v||v>ds(new Date()))return toast("Pilih tanggal yang benar");if(await run(sb.from("couple_love").upsert({couple_id:C,start_date:v}))){LS=v;toast("Tanggal disimpan");qa();qa()}}
+let HIDE=0,IDLE=Date.now(),BT2=0;try{HIDE=localStorage.getItem("pals")==="0"?1:0}catch(e){}
+const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches,SAY=["Kangen~","Semangat hari ini!","Sudah minum air?","Sayang kamu","Hai, aku di sini","Peluk dulu 🤗"];
+const eyes=(a,b,y)=>`<ellipse class="ey" cx="${a}" cy="${y}" rx="2.4" ry="3" fill="#4a2c38"/><ellipse class="ey" cx="${b}" cy="${y}" rx="2.4" ry="3" fill="#4a2c38"/><circle cx="${a-4}" cy="${y+7}" r="3" fill="#fff" opacity=".55"/><circle cx="${b+4}" cy="${y+7}" r="3" fill="#fff" opacity=".55"/><path d="M${(a+b)/2-3} ${y+5}q3 3 6 0" fill="none" stroke="#4a2c38" stroke-width="1.6" stroke-linecap="round"/>`;
+const PALS=()=>`<svg viewBox="0 0 96 60" aria-hidden="true"><g class="p1"><path d="M8 58V36a19 19 0 0 1 38 0v22z" fill="#F18BAA"/><path d="M27 17l-9-5v10zm0 0l9-5v10z" fill="#DE6A91"/>${eyes(21,33,35)}</g><g class="p2"><path d="M50 58V40a19 19 0 0 1 38 0v18z" fill="#F2A98F"/><path d="M69 22q-2-10 8-10 0 10-8 10z" fill="#8FD5B0"/>${eyes(63,75,39)}</g><path class="h" transform="translate(37 0) scale(.9)" d="${HP}" fill="#e5557f"/><text class="z" x="84" y="16" font-size="13" font-weight="800" fill="#DE6A91">zZ</text></svg><span class="bub"></span>`;
+function act(c){const e=$("#pals");if(!e)return;e.classList.remove("hop","love","sway","sleep");void e.offsetWidth;e.classList.add(c);clearTimeout(act.t);if(c!=="sleep")act.t=setTimeout(()=>e.classList.remove(c),2200)}
+function burst(el){if(!el||calm())return;const r=el.getBoundingClientRect();for(let i=0;i<9;i++){const h=document.createElement("i");h.className="fly";h.textContent=["💗","💕","✨"][i%3];h.style.cssText=`left:${r.left+r.width/2-10}px;top:${r.top}px;--x:${Math.random()*140-70}px;--r:${Math.random()*60-30}deg;animation-delay:${i*40}ms`;document.body.appendChild(h);setTimeout(()=>h.remove(),1800)}}
+function palsPos(){let e=$("#pals");if(!U||!C||HIDE){if(e)e.remove();return}
+ if(!e){e=document.createElement("button");e.id="pals";e.setAttribute("aria-label","Maskot");e.innerHTML=PALS();document.body.appendChild(e);
+  e.onclick=()=>{IDLE=Date.now();act("love");burst(e);const b=e.querySelector(".bub");b.textContent=SAY[Math.random()*SAY.length|0];b.classList.add("on");clearTimeout(BT2);BT2=setTimeout(()=>b.classList.remove("on"),2200)}}
+ const sh=document.body.classList.contains("hm")&&$("#sh");e.classList.toggle("map",!!sh);e.style.bottom=sh?sh.offsetHeight-5+"px":""}
+function palsToggle(){HIDE=HIDE?0:1;try{localStorage.setItem("pals",HIDE?"0":"1")}catch(e){}view()}
+["pointerdown","keydown","scroll"].forEach(v=>addEventListener(v,()=>{IDLE=Date.now();if($("#pals.sleep"))act("hop")},{passive:true}));
+setInterval(()=>{if(document.hidden||calm()||!$("#pals"))return;if(Date.now()-IDLE<30000)act(["hop","love","sway"][Math.random()*3|0]);else if(!$("#pals.sleep"))act("sleep")},7000);
+function enter(){const a=$("#app");a.classList.remove("enter");void a.offsetWidth;a.classList.add("enter");clearTimeout(enter.t);enter.t=setTimeout(()=>a.classList.remove("enter"),700);const b=$("#nav button.on");if(b)b.classList.add("pop")}
 async function setShare(v){if(await run(sb.from("period_share").upsert({user_id:U.id,enabled:v}))){PS.me=v;toast(v?"Dibagikan ke pasangan":"Berbagi dimatikan");view()}}
 function shareH(){if(RO())return`<div class="card"><small class="rl">${pv()}</small></div>`;const p=pa();
  return`<div class="card"><b>Berbagi dengan pasangan</b><small class="rl">${p?`Kalau dinyalakan, menu Haid ${esc(p.name)} akan menampilkan data yang sama dengan milikmu (hanya bisa dilihat, tidak bisa diubah). Bisa dimatikan kapan saja.`:"Hubungkan pasangan dulu untuk memakai fitur ini."}</small>${p?`<button class="btn${PS.me?" out":""}" onclick="setShare(${!PS.me})">${PS.me?"Berhenti berbagi":"Bagikan ke "+esc(p.name)}</button>`:""}</div>`}
@@ -351,7 +402,7 @@ function logH(){if(!HD)HD=ds(new Date());if(RO())return roLog();
  `<div class="g2">${inp("Tidur (jam)","sleep")}${inp("Air (gelas)","water")}${inp("Berat (kg)","weight")}${inp("Stres (1-5)","stress")}</div>${inp("Olahraga / aktivitas","exercise","text")}<label>Catatan harian</label><input type="text" value="${v(D.note)}" oninput="DR.note=this.value"><button class="btn" onclick="saveD()">Simpan</button></div>`}
 async function saveD(){const D=DR,n=x=>x===""||x==null?null:Number(x),P=!!D.period;
  const row={user_id:U.id,day:HD,period:P,flow:P?D.flow||null:null,color:P?D.color||null:null,clots:P&&!!D.clots,symptoms:D.symptoms||[],mood:D.mood||null,note:D.note||null,sleep:n(D.sleep),water:n(D.water),exercise:D.exercise||null,weight:n(D.weight),stress:n(D.stress),updated_at:new Date().toISOString()};
- if(await run(sb.from("period_days").upsert(row))){PD=PD.filter(x=>x.day!==HD).concat(row).sort((a,b)=>a.day<b.day?-1:1);DR=null;HT="home";toast("Tersimpan");view()}}
+ if(await run(sb.from("period_days").upsert(row))){PD=PD.filter(x=>x.day!==HD).concat(row).sort((a,b)=>a.day<b.day?-1:1);DR=null;HT="home";toast("Tersimpan");view();burst($("button.fab"))}}
 function statH(){const H=hstat(),mo={},sy={},vo={};PX().forEach(x=>{if(x.mood)mo[x.mood]=(mo[x.mood]||0)+1;(x.symptoms||[]).forEach(k=>sy[k]=(sy[k]||0)+1);if(x.period&&x.flow)vo[x.flow]=(vo[x.flow]||0)+1});
  const sd=H.cy.length>1?Math.sqrt(avg(H.cy.map(x=>(x-avg(H.cy))**2))):null,bars=o=>{const e=Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,6),m=Math.max(1,...e.map(x=>x[1]));return e.length?e.map(([k,x])=>`<div class="br"><span>${k}</span><i style="width:${x/m*45}%"></i><em>${x}</em></div>`).join(""):"<small>Belum ada data.</small>"};
  return`<div class="g2"><div class="card"><small>Rata-rata siklus</small><div class="big">${H.cy.length?H.C+" hari":"-"}</div></div><div class="card"><small>Rata-rata haid</small><div class="big">${H.st.length?H.L+" hari":"-"}</div></div></div>`+
