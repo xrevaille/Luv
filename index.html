@@ -88,7 +88,7 @@ nav button.fab{flex:none;width:58px;height:58px;border-radius:50%;margin:-28px 6
 #rb button{border:0;background:none;color:inherit;margin-left:10px;padding:0 4px}
 .hasrb #app{padding-top:46px}.hasrb .top{top:calc(env(safe-area-inset-top) + 40px)}
 #qa{position:fixed;inset:0;z-index:5;background:rgba(80,40,55,.3);display:flex;align-items:flex-end;justify-content:center;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
-#qa div{width:100%;max-width:440px;background:#fff;border-radius:28px;padding:18px;box-shadow:0 12px 40px rgba(241,139,170,.3)}
+#qa>div{width:100%;max-width:440px;background:#fff;border-radius:28px;padding:18px;box-shadow:0 12px 40px rgba(241,139,170,.3)}
 #qa .btn{display:flex;align-items:center;justify-content:center;gap:8px}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));max-width:448px;margin:0 auto;background:#333;color:#fff;padding:12px 16px;border-radius:16px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;text-align:center;z-index:9}
 #toast.on{opacity:1;transform:none}
@@ -98,6 +98,12 @@ nav button.fab{flex:none;width:58px;height:58px;border-radius:50%;margin:-28px 6
 .wn{background:var(--t3);border-radius:20px;padding:12px 16px;margin-bottom:16px;font-weight:600;font-size:13px}.wn.rd{background:#FAD4D4;color:#8a2b32}
 .bs{display:flex;gap:8px;overflow-x:auto;margin:12px 0;padding-bottom:4px}.bs .chip{flex:none;font-size:13px;padding:8px 14px}
 .it .mid{cursor:pointer}.br em{font-style:normal;margin-left:auto;font-size:12px}
+nav button.fab{display:grid;place-items:center;background:#fff;box-shadow:0 8px 20px rgba(241,139,170,.45),0 0 0 5px var(--bg)}
+nav button.fab>*{grid-area:1/1}.fab svg{fill:#F9C6D2}.fab b{z-index:1;font-size:15px;font-weight:800;color:#8c3f5c;margin-top:2px}
+nav button.fab.lit{background:var(--pri)}.fab.lit svg{fill:#fff}.fab.lit b{color:var(--pri-d)}
+#qa>div{max-height:78vh;overflow:auto}.lc{background:linear-gradient(135deg,#F9C6D2,#FBDCCB);border-radius:24px;padding:16px;margin-bottom:14px;text-align:center}
+.lc small{display:block;color:#5d4a51}.lc .dr{margin-top:10px}.lc summary{font-size:12.5px;font-weight:600;color:#8c3f5c;margin-top:8px;cursor:pointer}
+.bs{scrollbar-width:none}.bs::-webkit-scrollbar{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div id="app"></div><nav id="nav" hidden></nav><div id="toast" role="status"></div>
@@ -113,7 +119,7 @@ const me=()=>P.find(x=>x.id===U.id)||{name:""},pa=()=>P.find(x=>x.id!==U.id),nam
 const fcode=c=>(c||"").replace(/(.{4})(?=.)/g,"$1-");
 const ago=i=>{const m=Math.round((Date.now()-new Date(i))/6e4);return m<1?"baru saja":m<60?m+" menit lalu":m<1440?Math.round(m/60)+" jam lalu":Math.round(m/1440)+" hari lalu"};
 function toast(m){const t=$("#toast");t.textContent=m;t.className="on";clearTimeout(toast.t);toast.t=setTimeout(()=>t.className="",3200)}
-const APP_V="1.9";   // naikkan angka ini setiap kali kamu mengunggah pembaruan, supaya pengguna bisa melihat versinya berubah
+const APP_V="2.0";   // naikkan angka ini setiap kali kamu mengunggah pembaruan, supaya pengguna bisa melihat versinya berubah
 let DP=null;
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();DP=e});
@@ -154,15 +160,16 @@ addEventListener("focusout",()=>{if(pend)setTimeout(refresh,300)});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&C)refresh()});
 
 function view(){const a=$("#app"),n=$("#nav");
- if(!U){PD=[];PDP=[];PDL=0;PS={me:false,pt:false};SEEN=0;RBX=0;liveStop();AC={};ACL=0}
+ if(!U){PD=[];PDP=[];PDL=0;PS={me:false,pt:false};SEEN=0;RBX=0;liveStop();AC={};ACL=0;SD=new Set();LS="";LL=0;LE=0}
  if(tab==="haid"&&PDL===1)SEEN=1;
  rbSet();
  document.body.classList.toggle("hm",!!U&&!!C&&tab==="home"&&!FAV);
  if(!U){killMap();n.hidden=true;a.innerHTML=authH();return}
  if(!C){killMap();n.hidden=true;a.innerHTML=pairH();return}
- n.hidden=false;n.innerHTML=[["home",I("map"),"Peta"],["haid",I("drop"),"Haid"],["buy",I("cart"),"Belanja"],["set",I("sliders"),"Setelan"]].map(([k,i,l])=>`<button class="${tab===k?"on":""}" onclick="go('${k}')"><span>${i}</span>${l}${k==="haid"&&dotOn()?'<i class="dot"></i>':""}</button>`).reduce((a,x,q)=>a+(q===2?'<button class="fab" aria-label="Tambah" onclick="qa()">${I("plus",28)}</button>':"")+x,"");
+ n.hidden=false;n.innerHTML=[["home",I("map"),"Peta"],["haid",I("drop"),"Haid"],["buy",I("cart"),"Belanja"],["set",I("sliders"),"Setelan"]].map(([k,i,l])=>`<button class="${tab===k?"on":""}" onclick="go('${k}')"><span>${i}</span>${l}${k==="haid"&&dotOn()?'<i class="dot"></i>':""}</button>`).reduce((a,x,q)=>a+(q===2?fabH():"")+x,"");
  if(!PDL){PDL=3;loadPD()}
  if(!ACL){ACL=1;loadAct()}
+ if(!LL){LL=1;loadLove()}
  if(tab==="buy"&&BUM!==M){BUM=M;loadBud()}
  if(tab==="buy"&&(BT==="trx"||BT==="stat")&&!BTL){BTL=1;loadTR()}
  if(tab==="home"&&!FAV){if(MAP&&a.contains(MAP.getContainer())){homeUpd();return}killMap();a.innerHTML=homeH();homeInit();return}
@@ -220,7 +227,7 @@ function rbSet(){let e=$("#rb");const r=U&&C&&PDL===1&&!RBX?rem():null,bm=U&&C&&
 const lateH=()=>{const r=rem();return r&&r.k==="late"?`<div class="card" style="background:var(--t3)">⚠️ ${r.t}. Jika berlanjut atau kamu khawatir, konsultasikan ke tenaga kesehatan.</div>`:""};
 function qa(){const e=$("#qa");if(e){e.remove();return}
  const d=document.createElement("div");d.id="qa";d.onclick=ev=>{if(ev.target===d)qa()};
- d.innerHTML=`<div><b>Tambah cepat</b><button class="btn" onclick="qgo(1)">${I("pin",20)}Bagikan lokasi</button><button class="btn out" onclick="qgo(2)">${I("drop",20)}Catat haid hari ini</button><button class="btn ins" onclick="qgo(3)">${I("cart",20)}Tambah belanja</button></div>`;document.body.appendChild(d)}
+ d.innerHTML=`<div>${loveH()}<b>Tambah cepat</b><button class="btn" onclick="qgo(1)">${I("pin",20)}Bagikan lokasi</button><button class="btn out" onclick="qgo(2)">${I("drop",20)}Catat haid hari ini</button><button class="btn ins" onclick="qgo(3)">${I("cart",20)}Tambah belanja</button></div>`;document.body.appendChild(d)}
 function qgo(n){qa();if(n===1){go("home");setTimeout(share,60)}else if(n===2){go("haid");pick(ds(new Date()))}else{go("buy");BT="list";view();bfOpen("new")}}
 const CATS=["Makanan & minuman","Kebutuhan dapur","Rumah tangga","Perawatan tubuh","Kesehatan & obat","Elektronik & gadget","Pakaian & aksesori","Transportasi","Hiburan"];
 let BT="list",BF="",BQ="",BS="prio",BU=0,BUM="",TR=[],BTL=0,EI="",BY="";
@@ -278,6 +285,25 @@ function etaOf(a,b){const k=[a,b].map(x=>x[0].toFixed(3)+","+x[1].toFixed(3)).jo
 function batMsg(){const p=pa(),t=p&&stOf(p.id);return t&&t.battery!=null&&t.battery<=20&&!t.charging&&Date.now()-new Date(t.updated_at)<108e5?`Baterai ${esc(p.name)} tinggal ${t.battery}% (${ago(t.updated_at)})`:null}
 async function loadAct(){const r=await sb.from("member_state").select("*");if(r.error)return;AC={};(r.data||[]).forEach(x=>{if(x.activity)AC[x.user_id]=x.activity});if(!ACH)ACH=sb.channel("act").on("postgres_changes",{event:"*",schema:"public",table:"member_state"},loadAct).subscribe();if(tab==="home")view()}
 async function setAct(a){const v=AC[U.id]===a?null:a;if(await run(sb.from("member_state").upsert({user_id:U.id,couple_id:C,activity:v,updated_at:new Date().toISOString()}))){if(v)AC[U.id]=v;else delete AC[U.id];view()}}
+let SD=new Set(),LS="",LL=0,LE=0,LCH=null;
+const HP="M12 21s-7-4.4-9.3-9C1.2 8.8 3 5.5 6.2 5.5c2 0 3.4 1.1 5.8 3.6 2.4-2.5 3.8-3.6 5.8-3.6 3.2 0 5 3.3 3.5 6.5C19 16.6 12 21 12 21z";
+function streak(){let d=ds(new Date()),n=0;if(!SD.has(d))d=ad(d,-1);while(SD.has(d)){n++;d=ad(d,-1)}return n}
+function fabH(){const k=streak(),on=SD.has(ds(new Date()));return`<button class="fab${on?" lit":""}" aria-label="Streak ${k} hari. Buka tambah cepat" onclick="qa()"><svg viewBox="0 0 24 24" width="46" height="46" aria-hidden="true"><path d="${HP}"/></svg><b>${k}</b></button>`}
+async function loadLove(){const[a,b]=await Promise.all([sb.from("share_days").select("day").eq("couple_id",C).order("day",{ascending:false}).limit(1000),sb.from("couple_love").select("start_date").eq("couple_id",C).maybeSingle()]);
+ if(a.error||b.error){LE=1;return}
+ LE=0;SD=new Set((a.data||[]).map(x=>x.day));LS=b.data?b.data.start_date:"";
+ if(!LCH)LCH=sb.channel("love").on("postgres_changes",{event:"*",schema:"public",table:"share_days"},loadLove).on("postgres_changes",{event:"*",schema:"public",table:"couple_love"},loadLove).subscribe();
+ if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName))view()}
+async function markDay(){const d=ds(new Date());if(!C||SD.has(d))return;const r=await sb.from("share_days").upsert({couple_id:C,day:d},{onConflict:"couple_id,day",ignoreDuplicates:true});if(r.error)return;SD.add(d);view();toast("Streak "+streak()+" hari")}
+function since(x){const a=pd(x),t=pd(ds(new Date())),at=k=>new Date(a.getFullYear(),a.getMonth()+k,Math.min(a.getDate(),new Date(a.getFullYear(),a.getMonth()+k+1,0).getDate()));
+ let m=(t.getFullYear()-a.getFullYear())*12+t.getMonth()-a.getMonth();if(at(m)>t)m--;return{y:Math.floor(m/12),m:m%12,d:Math.round((t-at(m))/864e5)}}
+function loveH(){if(LE)return'<div class="lc"><small>Jalankan schema-streak.sql di Supabase untuk mengaktifkan love counter dan streak.</small></div>';
+ const t=ds(new Date()),on=SD.has(t),inp=`<div class="dr"><input id="ls" type="date" max="${t}" value="${LS}" aria-label="Tanggal mulai hubungan"><button class="chip" onclick="saveLove()">Simpan</button></div>`;
+ let h='<div class="lc">';
+ if(LS){const q=since(LS);h+=`<small>Bersama sejak ${pd(LS).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}</small><div class="big">${df(t,LS)} hari</div><small>${q.y} tahun ${q.m} bulan ${q.d} hari</small><details><summary>Ubah tanggal</summary>${inp}</details>`}
+ else h+=`<b>Kapan kalian mulai bersama?</b>${inp}`;
+ return h+`<small class="rl">Streak ${streak()} hari. ${on?"Sudah menyala untuk hari ini.":"Bagikan lokasi sekali hari ini untuk menyalakannya."}</small></div>`}
+async function saveLove(){const v=$("#ls").value;if(!v||v>ds(new Date()))return toast("Pilih tanggal yang benar");if(await run(sb.from("couple_love").upsert({couple_id:C,start_date:v}))){LS=v;toast("Tanggal disimpan");qa();qa()}}
 async function setShare(v){if(await run(sb.from("period_share").upsert({user_id:U.id,enabled:v}))){PS.me=v;toast(v?"Dibagikan ke pasangan":"Berbagi dimatikan");view()}}
 function shareH(){if(RO())return`<div class="card"><small class="rl">${pv()}</small></div>`;const p=pa();
  return`<div class="card"><b>Berbagi dengan pasangan</b><small class="rl">${p?`Kalau dinyalakan, menu Haid ${esc(p.name)} akan menampilkan data yang sama dengan milikmu (hanya bisa dilihat, tidak bisa diubah). Bisa dimatikan kapan saja.`:"Hubungkan pasangan dulu untuk memakai fitur ini."}</small>${p?`<button class="btn${PS.me?" out":""}" onclick="setShare(${!PS.me})">${PS.me?"Berhenti berbagi":"Bagikan ke "+esc(p.name)}</button>`:""}</div>`}
@@ -365,7 +391,7 @@ function pgeo(){geo(p=>{PG=[p.coords.latitude,p.coords.longitude];$("#pgs").text
 async function addP(){const n=$("#pn").value.trim();if(!n)return;if(await run(sb.from("places").insert({couple_id:C,name:n.slice(0,60),note:$("#pt").value.trim().slice(0,200),lat:PG?PG[0]:null,lng:PG?PG[1]:null}))){PG=null;await loadAll();view()}}
 async function delP(id){if(await run(sb.from("places").delete().eq("id",id))){await loadAll();view()}}
 async function push(p,q){let b=null,c=null;try{const bt=await navigator.getBattery();b=Math.round(bt.level*100);c=bt.charging}catch(e){}
- if(await run(sb.from("status").upsert({user_id:U.id,couple_id:C,battery:b,charging:c,lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,updated_at:new Date().toISOString()}))){await loadAll();view();if(!q)toast(b==null?"Lokasi dibagikan (baterai tidak terbaca di browser ini)":"Lokasi dan baterai dibagikan")}}
+ if(await run(sb.from("status").upsert({user_id:U.id,couple_id:C,battery:b,charging:c,lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,updated_at:new Date().toISOString()}))){await loadAll();view();if(!q)toast(b==null?"Lokasi dibagikan (baterai tidak terbaca di browser ini)":"Lokasi dan baterai dibagikan");await markDay()}}
 function share(){geo(p=>push(p))}
 let LV=0,LW=null,LT=0;
 function liveStop(){if(LV){navigator.geolocation.clearWatch(LW);LV=0}}
