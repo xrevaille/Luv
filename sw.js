@@ -1,7 +1,7 @@
-// Service worker Berdua. Naikkan VERSION setiap kali ada file yang diganti.
-const VERSION = "berdua-v5";
+// Service worker Little Us. Naikkan VERSION setiap kali ada file yang diganti.
+const VERSION = "littleus-v6";
 const LIBS = ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"];
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
+const SHELL = ["./", "index.html", "manifest.webmanifest", "lu-192.png", "lu-512.png", "lu-maskable-512.png", "lu-apple.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(async c => {

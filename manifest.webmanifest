@@ -1,7 +1,7 @@
 {
-  "name": "Berdua",
-  "short_name": "Berdua",
-  "description": "Ruang bersama untuk berdua: belanja, tempat, dan status.",
+  "name": "Little Us",
+  "short_name": "Little Us",
+  "description": "Ruang kecil untuk kita: lokasi, haid, dan belanja.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -11,8 +11,23 @@
   "background_color": "#FCE8ED",
   "theme_color": "#FCE8ED",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "lu-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "lu-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "lu-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="id"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Berdua</title>
+<title>Little Us</title>
 <meta name="theme-color" content="#FCE8ED">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="lu-192.png" type="image/png">
+<link rel="apple-touch-icon" href="lu-apple.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Berdua">
+<meta name="apple-mobile-web-app-title" content="Little Us">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -162,7 +162,7 @@ nav button.pop span{animation:pop .45s}.dot{animation:pulse 1.4s infinite}
 @keyframes spOut{to{opacity:0;transform:scale(1.12);visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#splash{display:none}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style></head><body>
-<div id="splash" aria-hidden="true"><div class="sph">🏡</div><b>Berdua</b><i style="--x:-90px;--d:0.55s">💗</i><i style="--x:70px;--d:0.65s">💕</i><i style="--x:-40px;--d:0.8s">✨</i><i style="--x:100px;--d:0.9s">💗</i><i style="--x:30px;--d:1.0s">💕</i><i style="--x:-75px;--d:1.1s">✨</i></div>
+<div id="splash" aria-hidden="true"><div class="sph">🏡</div><b>Little Us</b><i style="--x:-90px;--d:0.55s">💗</i><i style="--x:70px;--d:0.65s">💕</i><i style="--x:-40px;--d:0.8s">✨</i><i style="--x:100px;--d:0.9s">💗</i><i style="--x:30px;--d:1.0s">💕</i><i style="--x:-75px;--d:1.1s">✨</i></div>
 <div id="app"></div><nav id="nav" hidden></nav><div id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -176,7 +176,7 @@ const me=()=>P.find(x=>x.id===U.id)||{name:""},pa=()=>P.find(x=>x.id!==U.id),nam
 const fcode=c=>(c||"").replace(/(.{4})(?=.)/g,"$1-");
 const ago=i=>{const m=Math.round((Date.now()-new Date(i))/6e4);return m<1?"baru saja":m<60?m+" menit lalu":m<1440?Math.round(m/60)+" jam lalu":Math.round(m/1440)+" hari lalu"};
 function toast(m){const t=$("#toast");t.textContent=m;t.className="on";clearTimeout(toast.t);toast.t=setTimeout(()=>t.className="",3200)}
-const APP_V="2.3";   // naikkan angka ini setiap kali kamu mengunggah pembaruan, supaya pengguna bisa melihat versinya berubah
+const APP_V="2.4";   // naikkan angka ini setiap kali kamu mengunggah pembaruan, supaya pengguna bisa melihat versinya berubah
 let DP=null;
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();DP=e});
@@ -195,7 +195,7 @@ async function run(p){try{const r=await p;if(r&&r.error){toast(r.error.message||
 
 async function init(){
  const u=window.SB_URL||SB_URL,k=window.SB_KEY||SB_KEY;
- if(!u||!k||!window.supabase){$("#app").innerHTML=`<div class="pg">Berdua</div><div class="card"><b>Server belum diatur</b><small class="rl">Isi SB_URL dan SB_KEY di bagian atas index.html dengan data proyek Supabase-mu, lalu muat ulang. Pastikan juga ada koneksi internet.</small></div>`;return}
+ if(!u||!k||!window.supabase){$("#app").innerHTML=`<div class="pg">Little Us</div><div class="card"><b>Server belum diatur</b><small class="rl">Isi SB_URL dan SB_KEY di bagian atas index.html dengan data proyek Supabase-mu, lalu muat ulang. Pastikan juga ada koneksi internet.</small></div>`;return}
  sb=window.supabase.createClient(u,k);
  const r=await sb.auth.getSession();U=r.data.session?r.data.session.user:null;
  sb.auth.onAuthStateChange((_e,s)=>{const n=s?s.user:null;if((n&&n.id)!==(U&&U.id)){U=n;boot()}});
@@ -234,7 +234,7 @@ function view(){const a=$("#app"),n=$("#nav");
  killMap();a.innerHTML=tbar(tab==="home"?"FAV=0;view()":"")+({buy:buyH,pl:plH,set:setH,haid:haidH,home:favH})[tab]()}
 function go(t){const same=tab===t&&!FAV;tab=t;FAV=0;cf=0;if(t==="haid"&&PDL===1)loadPD();view();if(!same)enter()}
 
-const authH=()=>`<div class="pg">Berdua</div><div class="card"><b>Masuk atau daftar</b><small class="rl">Untuk dua orang yang sama-sama setuju berbagi daftar dan, saat kamu menekan tombolnya, lokasi.</small><label for="nm">Nama panggilan (untuk daftar)</label><input id="nm" autocomplete="nickname"><label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="pw">Kata sandi</label><input id="pw" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter"><button class="btn" onclick="login()">Masuk</button><button class="btn out" onclick="signup()">Daftar akun baru</button></div>${appH()}`;
+const authH=()=>`<div class="pg">Little Us</div><div class="card"><b>Masuk atau daftar</b><small class="rl">Untuk dua orang yang sama-sama setuju berbagi daftar dan, saat kamu menekan tombolnya, lokasi.</small><label for="nm">Nama panggilan (untuk daftar)</label><input id="nm" autocomplete="nickname"><label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="pw">Kata sandi</label><input id="pw" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter"><button class="btn" onclick="login()">Masuk</button><button class="btn out" onclick="signup()">Daftar akun baru</button></div>${appH()}`;
 const pairH=()=>`<div class="pg">Hubungkan</div><div class="card"><b>Buat kode pasangan</b><small class="rl">Kamu membuat kode, lalu pasanganmu memasukkannya di HP-nya.</small><button class="btn" onclick="mk()">Buat kode</button></div><div class="card"><b>Punya kode?</b><label for="kd">Kode dari pasanganmu</label><input id="kd" autocapitalize="characters" autocomplete="off" placeholder="ABCD-EF01-2345"><small class="rl">Dengan bergabung, kalian berdua setuju berbagi daftar belanja, tempat favorit, dan lokasi yang kamu bagikan sendiri.</small><button class="btn out" onclick="jn()">Gabung</button></div><button class="btn out" onclick="logout()">Keluar</button>`;
 let MAP=null,MG=null;
 const ini=n=>esc((n||"?").trim().charAt(0).toUpperCase());
