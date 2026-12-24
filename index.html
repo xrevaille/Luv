@@ -4,7 +4,7 @@
 <title>Berdua</title>
 <meta name="theme-color" content="#FCE8ED">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -41,7 +41,7 @@ button:active{transform:scale(.97)}
 .mn{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .sbtn,.ib{width:42px;height:42px;border:0;border-radius:50%;background:var(--card);box-shadow:var(--s);font-size:20px;color:var(--tx);display:grid;place-items:center;padding:0;position:relative;flex:none}
 .ib{background:var(--t4);box-shadow:none;color:var(--pri-d)}.top .ib{background:#fff;box-shadow:var(--s)}
-.i{display:block}
+.i{display:block}.btn .i,.chip .i{display:inline-block;vertical-align:-4px;margin-right:4px}
 .tb{display:flex;align-items:center;margin:4px 0 8px}.sp{flex:1}
 .bat{height:10px;border-radius:99px;background:var(--t4);margin:12px 0 6px;overflow:hidden}.bat i{display:block;height:100%;background:var(--pri)}
 .code{font-size:26px;letter-spacing:2px;margin:8px 0;word-break:break-all}
@@ -152,8 +152,17 @@ nav button.pop span{animation:pop .45s}.dot{animation:pulse 1.4s infinite}
 @keyframes float{50%{translate:0 -6px;rotate:8deg}}
 @keyframes breathe{50%{scale:1.16}}
 @keyframes fly{from{opacity:1}to{opacity:0;transform:translate(var(--x),-130px) rotate(var(--r)) scale(1.3)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+#splash{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;animation:spOut .45s ease-in 1.9s forwards}
+.sph{font-size:104px;line-height:1.1;transform-origin:bottom center;animation:spDrop .9s cubic-bezier(.34,1.3,.64,1) both,spSway .7s ease-in-out .9s 2}
+#splash b{font-size:30px;font-weight:800;color:var(--pri-d);animation:up .5s .55s both}
+#splash i{position:absolute;top:50%;left:50%;font-style:normal;font-size:24px;opacity:0;animation:spHeart 1.2s ease-out var(--d) both}
+@keyframes spDrop{0%{opacity:0;transform:translateY(-140px) scale(.7)}55%{opacity:1;transform:translateY(0) scale(1.18,.82)}75%{transform:translateY(-14px) scale(.92,1.08)}100%{transform:none}}
+@keyframes spSway{25%{rotate:-8deg}75%{rotate:8deg}}
+@keyframes spHeart{0%{opacity:0;transform:translate(-50%,0) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x) - 50%),-150px) scale(1.3)}}
+@keyframes spOut{to{opacity:0;transform:scale(1.12);visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#splash{display:none}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style></head><body>
+<div id="splash" aria-hidden="true"><div class="sph">🏡</div><b>Berdua</b><i style="--x:-90px;--d:0.55s">💗</i><i style="--x:70px;--d:0.65s">💕</i><i style="--x:-40px;--d:0.8s">✨</i><i style="--x:100px;--d:0.9s">💗</i><i style="--x:30px;--d:1.0s">💕</i><i style="--x:-75px;--d:1.1s">✨</i></div>
 <div id="app"></div><nav id="nav" hidden></nav><div id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -167,7 +176,7 @@ const me=()=>P.find(x=>x.id===U.id)||{name:""},pa=()=>P.find(x=>x.id!==U.id),nam
 const fcode=c=>(c||"").replace(/(.{4})(?=.)/g,"$1-");
 const ago=i=>{const m=Math.round((Date.now()-new Date(i))/6e4);return m<1?"baru saja":m<60?m+" menit lalu":m<1440?Math.round(m/60)+" jam lalu":Math.round(m/1440)+" hari lalu"};
 function toast(m){const t=$("#toast");t.textContent=m;t.className="on";clearTimeout(toast.t);toast.t=setTimeout(()=>t.className="",3200)}
-const APP_V="2.2";   // naikkan angka ini setiap kali kamu mengunggah pembaruan, supaya pengguna bisa melihat versinya berubah
+const APP_V="2.3";   // naikkan angka ini setiap kali kamu mengunggah pembaruan, supaya pengguna bisa melihat versinya berubah
 let DP=null;
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();DP=e});
@@ -208,7 +217,7 @@ addEventListener("focusout",()=>{if(pend)setTimeout(refresh,300)});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&C)refresh()});
 
 function view(){const a=$("#app"),n=$("#nav");
- if(!U){PD=[];PDP=[];PDL=0;PS={me:false,pt:false};SEEN=0;RBX=0;liveStop();AC={};ACL=0;SD=new Set();LS="";LL=0;LE=0}
+ if(!U){PD=[];PDP=[];PDL=0;PS={me:false,pt:false};SEEN=0;RBX=0;liveStop();AC={};ACL=0;SD=new Set();LS="";LL=0;LE=0;ABOOT=0;AT=0}
  if(tab==="haid"&&PDL===1)SEEN=1;
  rbSet();queueMicrotask(palsPos);
  document.body.classList.toggle("hm",!!U&&!!C&&tab==="home"&&!FAV);
@@ -218,6 +227,7 @@ function view(){const a=$("#app"),n=$("#nav");
  if(!PDL){PDL=3;loadPD()}
  if(!ACL){ACL=1;loadAct()}
  if(!LL){LL=1;loadLove()}
+ if(!ABOOT){ABOOT=1;setTimeout(autoShare,1500)}
  if(tab==="buy"&&BUM!==M){BUM=M;loadBud()}
  if(tab==="buy"&&(BT==="trx"||BT==="stat")&&!BTL){BTL=1;loadTR()}
  if(tab==="home"&&!FAV){if(MAP&&a.contains(MAP.getContainer())){homeUpd();return}killMap();a.innerHTML=homeH();homeInit();return}
@@ -250,8 +260,8 @@ function sheetH(){const p=pa(),t=p&&stOf(p.id),m=stOf(U.id);let h='<i class="gr"
   h+=`<div class="rw"><div class="av pt sm">${ini(p.name)}</div><div class="mid"><b><i class="sd" style="background:${on?"#8FD5B0":t?"var(--acc)":"#E4D7DB"}"></i>${esc(p.name)}${AC[p.id]?" · "+esc(AC[p.id]):""}</b><small>${t?(on?"Online":"Offline")+" · diperbarui "+ago(t.updated_at)+(t.battery==null?"":" · "+(t.charging?"⚡ ":"🔋 ")+t.battery+"%"):"Belum membagikan lokasi"}</small>${pn?`<small>${esc(pn)}</small>`:""}${dk!=null?`<small>${kmT(dk)}${mt?" · ≈ "+(mt<60?mt+" menit":Math.floor(mt/60)+" j "+mt%60+" mnt")+" berkendara":""}</small>`:""}</div></div>`}
  else h+=`<div class="rw"><div class="av me sm">${ini(me().name)}</div><div class="mid"><b>Menunggu pasangan</b><small>Berikan kode ini ke pasanganmu:</small></div></div><div class="code">${esc(fcode(CODE))}</div><small>Kode tidak bisa dipakai lagi setelah pasanganmu bergabung.</small>`;
  return h+`<div class="tl" style="margin-top:12px"><button class="t1" id="shb" onclick="share()"><span>${I("pin")}</span>Bagikan</button><button class="t2" onclick="fit()"><span>${I("target")}</span>Pusatkan</button><button class="t3" onclick="rute()"><span>${I("nav")}</span>Rute</button><button class="t4" onclick="FAV=1;view()"><span>${I("star")}</span>Favorit</button><button class="t5" onclick="unshare()"><span>${I("trash")}</span>Hapus</button></div>`
- +`<button class="chip${LV?" on":""}" style="margin-top:12px" onclick="liveToggle()">Berbagi langsung: ${LV?"aktif":"mati"}</button><small class="rl" style="margin:12px 0 0">Statusmu</small><div class="bs">${ACTS.map(a=>`<button class="chip${AC[U.id]===a?" on":""}" onclick="setAct('${a}')">${a}</button>`).join("")}</div>`
- +`<small class="rl">${m?"Terakhir kamu bagikan "+ago(m.updated_at)+". ":""}Lokasi dan baterai hanya dikirim saat kamu menekan Bagikan atau menyalakan berbagi langsung. Berbagi langsung berhenti saat app ditutup. Hapus menghapus lokasimu.</small><small class="rl">Peta © OpenStreetMap</small>`}
+ +`<div class="cw" style="margin-top:12px"><button class="chip${LV?" on":""}" onclick="liveToggle()">Berbagi langsung: ${LV?"aktif":"mati"}</button><button class="chip${apGet()==="1"?" on":""}" onclick="setAuto(${apGet()==="1"?0:1})">Otomatis saat dibuka: ${apGet()==="1"?"aktif":"mati"}</button></div><small class="rl" style="margin:12px 0 0">Statusmu</small><div class="bs">${ACTS.map(a=>`<button class="chip${AC[U.id]===a?" on":""}" onclick="setAct('${a}')">${a}</button>`).join("")}</div>`
+ +`<small class="rl">${m?"Terakhir kamu bagikan "+ago(m.updated_at)+". ":""}Lokasi dan baterai dikirim saat kamu menekan Bagikan, menyalakan berbagi langsung, atau mengaktifkan otomatis saat dibuka. Berbagi langsung berhenti saat app ditutup. Hapus menghapus lokasimu.</small><small class="rl">Peta © OpenStreetMap</small>`}
 function homeUpd(){$("#sh").innerHTML=sheetH();mapUpd();queueMicrotask(palsPos)}
 const IC={menu:'<path d="M4 7h16M4 12h16M4 17h10"/>',bell:'<path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/>',back:'<path d="M15 5l-7 7 7 7"/>',map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',cart:'<path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1"/><circle cx="17" cy="19.5" r="1"/>',sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',plus:'<path d="M12 5v14M5 12h14"/>',pin:'<path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',target:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',nav:'<path d="M4 11l16-7-7 16-2-7z"/>',star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/>',refresh:'<path d="M20 11a8 8 0 0 0-14-4M4 4v4h4M4 13a8 8 0 0 0 14 4M20 20v-4h-4"/>'};
 const I=(n,z=22)=>`<svg class="i" width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
@@ -279,7 +289,9 @@ function qa(){const e=$("#qa");if(e){e.remove();return}
 function qgo(n){qa();if(n===1){go("home");setTimeout(share,60)}else if(n===2){go("haid");pick(ds(new Date()))}else{go("buy");BT="list";view();bfOpen("new")}}
 const CATS=["Makanan & minuman","Kebutuhan dapur","Rumah tangga","Perawatan tubuh","Kesehatan & obat","Elektronik & gadget","Pakaian & aksesori","Transportasi","Hiburan"];
 let BT="list",BF="",BQ="",BS="prio",BU=0,BUM="",TR=[],BTL=0,EI="",BY="";
-const rp=n=>"Rp "+Math.round(n||0).toLocaleString("id-ID"),num=v=>{const n=parseFloat(String(v).replace(/[^\d.,-]/g,"").replace(/\./g,"").replace(",","."));return isFinite(n)?n:null};
+const rp=n=>"Rp "+Math.round(n||0).toLocaleString("en-US"),num=v=>{const d=String(v).replace(/\D/g,"");return d?Number(d):null};
+const fm=v=>v==null||v===""?"":Math.round(Number(v)).toLocaleString("en-US");
+function fmt(el){const end=el.value.length-el.selectionStart,d=el.value.replace(/\D/g,"").slice(0,12);el.value=d?Number(d).toLocaleString("en-US"):"";const p=Math.max(0,el.value.length-end);el.setSelectionRange(p,p)}
 const mnav=()=>{const[y,m]=M.split("-").map(Number);return`<div class="mn"><button class="sbtn" onclick="mm(-1)" aria-label="Bulan sebelumnya">‹</button><b>${BLN[m-1]} ${y}</b><button class="sbtn" onclick="mm(1)" aria-label="Bulan berikutnya">›</button></div>`};
 function bsum(){const est=IT.reduce((s,x)=>s+(x.est_price||0),0),act=IT.filter(x=>x.done).reduce((s,x)=>s+(x.actual_price||0),0);return{est,act,b:BU,left:BU-act,pct:BU?act/BU:0}}
 function bwarn(){const q=bsum();return!q.b||q.pct<.8?"":q.pct>=1?`<div class="wn rd">Anggaran terlampaui ${rp(-q.left)}.</div>`:`<div class="wn">Anggaran hampir habis, terpakai ${Math.round(q.pct*100)}%.</div>`}
@@ -291,7 +303,7 @@ function bList(){const q=bsum(),n=IT.length,d=IT.filter(x=>x.done).length,cs=[..
  return mnav()+`<div class="card hero"><small>Ringkasan belanja</small><div class="big">${rp(q.act)}</div><small>${q.b?`dari anggaran ${rp(q.b)} · sisa ${rp(q.left)}`:`estimasi total ${rp(q.est)}`}</small>${q.b?`<div class="bat"><i style="width:${Math.min(100,q.pct*100)}%"></i></div>`:""}<small class="rl">${d} dari ${n} barang sudah dibeli</small></div>`+bwarn()
  +`<button class="btn" style="margin:0 0 14px" onclick="bfOpen('new')">${I("plus",20)} Tambah barang</button><input id="bq" aria-label="Cari barang" placeholder="Cari barang" value="${esc(BQ)}" oninput="BQ=this.value;$('#bl').innerHTML=bItems()" autocomplete="off"><div class="bs"><button class="chip${BF?"":" on"}" onclick="BF='';view()">Semua</button>${cs.map(c=>`<button class="chip${BF===c?" on":""}" onclick="BF=this.dataset.c;view()" data-c="${esc(c)}">${esc(c)}</button>`).join("")}<button class="chip" onclick="BS=BS==='prio'?'harga':'prio';view()">Urut: ${BS==="prio"?"Prioritas":"Harga"}</button></div><div id="bl">${bItems()}</div><button class="btn out" onclick="cp()">Salin dari bulan lalu</button>`}
 function bBud(){const q=bsum(),ct={};IT.forEach(x=>{const c=x.category||"Tanpa kategori";ct[c]=ct[c]||{e:0,a:0};ct[c].e+=x.est_price||0;if(x.done)ct[c].a+=x.actual_price||0});
- return mnav()+`<div class="card"><label style="margin-top:0">Anggaran bulan ini (Rp)</label><input id="bb" inputmode="numeric" value="${BU||""}" placeholder="0"><button class="btn" onclick="bSaveBud()">Simpan anggaran</button></div>`+bwarn()
+ return mnav()+`<div class="card"><label style="margin-top:0">Anggaran bulan ini (Rp)</label><input id="bb" inputmode="numeric" oninput="fmt(this)" value="${BU?fm(BU):""}" placeholder="0"><button class="btn" onclick="bSaveBud()">Simpan anggaran</button></div>`+bwarn()
  +`<div class="card"><div class="g2"><div><small>Anggaran</small><div class="big">${rp(q.b)}</div></div><div><small>Estimasi total</small><div class="big">${rp(q.est)}</div></div><div><small>Pengeluaran aktual</small><div class="big">${rp(q.act)}</div></div><div><small>Sisa anggaran</small><div class="big">${q.b?rp(q.left):"-"}</div></div></div>${q.b?`<div class="bat"><i style="width:${Math.min(100,q.pct*100)}%"></i></div><small>Aktual vs anggaran: ${Math.round(q.pct*100)}% · estimasi vs anggaran: ${Math.round(q.est/q.b*100)}%</small>`:""}</div>`
  +`<div class="card"><b>Per kategori (estimasi / aktual)</b>${Object.entries(ct).map(([k,v])=>`<div class="br"><span>${esc(k)}</span><em>${rp(v.e)} / ${rp(v.a)}</em></div>`).join("")||"<small class=\"rl\">Belum ada barang.</small>"}</div>`}
 function bTrx(){if(BTL!==2)return'<div class="em">Memuat…</div>';const g={};TR.forEach(x=>{const d=ds(new Date(x.bought_at));(g[d]=g[d]||[]).push(x)});const ks=Object.keys(g).sort().reverse();
@@ -313,12 +325,12 @@ function mkov(h){bfClose();const o=document.createElement("div");o.id="ov";o.onc
 function bfCat(b){const w=b.parentNode,on=b.classList.contains("on");w.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));if(!on)b.classList.add("on");$("#fc").value=""}
 function bfPri(b){b.parentNode.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));b.classList.add("on")}
 function bfOpen(id){EI=id;const x=id==="new"?{}:IT.find(i=>i.id===id)||{},cat=x.category||"",std=CATS.includes(cat);
- mkov(`<b>${id==="new"?"Barang baru":"Ubah barang"}</b><label>Nama barang</label><input id="fn" value="${esc(x.name||"")}" maxlength="80" autocomplete="off"><div class="g2"><div><label>Jumlah</label><input id="fq" value="${esc(x.qty||"")}" maxlength="12" inputmode="decimal"></div><div><label>Satuan</label><input id="fu" value="${esc(x.unit||"")}" placeholder="kg, pcs, liter" maxlength="12"></div></div><label>Estimasi harga total, Rp (opsional)</label><input id="fp" inputmode="numeric" value="${x.est_price??""}"><label>Kategori (opsional)</label><div class="cw">${CATS.map(c=>`<button class="chip${cat===c?" on":""}" onclick="bfCat(this)">${esc(c)}</button>`).join("")}</div><input id="fc" placeholder="Kategori lain" value="${std?"":esc(cat)}" maxlength="30" style="margin-top:8px"><label>Prioritas</label><div class="cw">${["Tinggi","Sedang","Rendah"].map(p=>`<button class="chip${(x.priority||"sedang")===p.toLowerCase()?" on":""}" onclick="bfPri(this)">${p}</button>`).join("")}</div><label>Catatan (opsional)</label><input id="fo" value="${esc(x.note||"")}" maxlength="200"><button class="btn" onclick="bfSave()">Simpan</button>${id==="new"?"":'<button class="btn out dg" onclick="bfDel(this)">Hapus barang</button>'}`)}
+ mkov(`<b>${id==="new"?"Barang baru":"Ubah barang"}</b><label>Nama barang</label><input id="fn" value="${esc(x.name||"")}" maxlength="80" autocomplete="off"><div class="g2"><div><label>Jumlah</label><input id="fq" value="${esc(x.qty||"")}" maxlength="12" inputmode="decimal"></div><div><label>Satuan</label><input id="fu" value="${esc(x.unit||"")}" placeholder="kg, pcs, liter" maxlength="12"></div></div><label>Estimasi harga total, Rp (opsional)</label><input id="fp" inputmode="numeric" oninput="fmt(this)" value="${fm(x.est_price)}"><label>Kategori (opsional)</label><div class="cw">${CATS.map(c=>`<button class="chip${cat===c?" on":""}" onclick="bfCat(this)">${esc(c)}</button>`).join("")}</div><input id="fc" placeholder="Kategori lain" value="${std?"":esc(cat)}" maxlength="30" style="margin-top:8px"><label>Prioritas</label><div class="cw">${["Tinggi","Sedang","Rendah"].map(p=>`<button class="chip${(x.priority||"sedang")===p.toLowerCase()?" on":""}" onclick="bfPri(this)">${p}</button>`).join("")}</div><label>Catatan (opsional)</label><input id="fo" value="${esc(x.note||"")}" maxlength="200"><button class="btn" onclick="bfSave()">Simpan</button>${id==="new"?"":'<button class="btn out dg" onclick="bfDel(this)">Hapus barang</button>'}`)}
 async function bfSave(){const n=$("#fn").value.trim();if(!n)return toast("Isi nama barang");const ch=document.querySelector("#ov .cw .chip.on"),pr=[...document.querySelectorAll("#ov .cw")][1].querySelector(".on"),c=$("#fc").value.trim()||(ch&&CATS.includes(ch.textContent)?ch.textContent:"");
  const row={name:n.slice(0,80),qty:$("#fq").value.trim().slice(0,12),unit:$("#fu").value.trim().slice(0,12)||null,est_price:num($("#fp").value),category:c||null,priority:pr?pr.textContent.toLowerCase():"sedang",note:$("#fo").value.trim().slice(0,200)||null};
  if(await run(EI==="new"?sb.from("shopping_items").insert({...row,couple_id:C,month:M}):sb.from("shopping_items").update(row).eq("id",EI))){bfClose();await loadAll();view()}}
 async function bfDel(b){if(!b.dataset.s){b.dataset.s=1;b.textContent="Tekan lagi untuk menghapus";return}if(await run(sb.from("shopping_items").delete().eq("id",EI))){bfClose();BTL=0;await loadAll();view()}}
-function byOpen(id){const x=IT.find(i=>i.id===id);if(!x)return;BY=id;mkov(`<b>Catat pembelian</b><small class="rl">${esc(x.name)}</small><label>Harga aktual total, Rp</label><input id="ya" inputmode="numeric" value="${x.est_price??""}"><div class="g2"><div><label>Jumlah aktual</label><input id="yq" value="${esc(x.qty||"")}" maxlength="12"></div><div><label>Tanggal</label><input id="yd" type="date" value="${ds(new Date())}"></div></div><label>Nama toko (opsional)</label><input id="ys" maxlength="40"><button class="btn" onclick="bySave()">Tandai dibeli</button><button class="btn out" onclick="bySave(1)">Tandai tanpa harga</button>`)}
+function byOpen(id){const x=IT.find(i=>i.id===id);if(!x)return;BY=id;mkov(`<b>Catat pembelian</b><small class="rl">${esc(x.name)}</small><label>Harga aktual total, Rp</label><input id="ya" inputmode="numeric" oninput="fmt(this)" value="${fm(x.est_price)}"><div class="g2"><div><label>Jumlah aktual</label><input id="yq" value="${esc(x.qty||"")}" maxlength="12"></div><div><label>Tanggal</label><input id="yd" type="date" value="${ds(new Date())}"></div></div><label>Nama toko (opsional)</label><input id="ys" maxlength="40"><button class="btn" onclick="bySave()">Tandai dibeli</button><button class="btn out" onclick="bySave(1)">Tandai tanpa harga</button>`)}
 async function bySave(skip){const d=$("#yd").value||ds(new Date()),t=d===ds(new Date())?new Date():new Date(d+"T12:00:00");
  if(await run(sb.from("shopping_items").update({done:true,done_by:U.id,actual_price:skip?null:num($("#ya").value),actual_qty:$("#yq").value.trim()||null,shop:$("#ys").value.trim()||null,bought_at:t.toISOString()}).eq("id",BY))){burst($("#ov .btn"));bfClose();BTL=0;await loadAll();view()}}
 async function tgl(id){const x=IT.find(i=>i.id===id);if(!x)return;if(!x.done){byOpen(id);return}
@@ -369,6 +381,15 @@ setInterval(()=>{if(document.hidden||calm()||!$("#pals"))return;if(Date.now()-ID
 function enter(){const b=$("#nav button.on");if(b)b.classList.add("pop");if(calm())return;const sh=$("#sh");
  if(tab==="home"&&!FAV){if(sh)sh.animate([{transform:"translateY(45%)",opacity:.3},{transform:"none",opacity:1}],{duration:340,easing:"cubic-bezier(.22,1,.36,1)"})}
  else $("#app").animate([{opacity:0,translate:"0 14px"},{opacity:1,translate:"0 0"}],{duration:280,easing:"ease-out"})}
+let ABOOT=0,AT=0;
+const apGet=()=>{try{return localStorage.getItem("auto:"+U.id)}catch(e){return null}},apPut=v=>{try{localStorage.setItem("auto:"+U.id,v)}catch(e){}};
+async function autoShare(){if(!U||!C||document.hidden||!navigator.permissions||Date.now()-AT<3e5)return;
+ let st;try{st=(await navigator.permissions.query({name:"geolocation"})).state}catch(e){return}
+ if(st!=="granted")return;const a=apGet();
+ if(a===null){if(!$("#ov"))mkov('<b>Bagikan lokasi otomatis?</b><small class="rl">Setiap app dibuka, lokasi dan bateraimu dikirim ke pasanganmu tanpa menekan Bagikan. Bisa dimatikan kapan saja.</small><button class="btn" onclick="setAuto(1)">Ya, nyalakan</button><button class="btn out" onclick="setAuto(0)">Tidak</button>');return}
+ if(a!=="1")return;AT=Date.now();geo(p=>push(p,1).then(ok=>{if(ok)toast("Lokasimu dibagikan otomatis")}))}
+function setAuto(v){apPut(v?"1":"0");bfClose();if(v){AT=Date.now();geo(p=>push(p))}view()}
+document.addEventListener("visibilitychange",autoShare);
 async function setShare(v){if(await run(sb.from("period_share").upsert({user_id:U.id,enabled:v}))){PS.me=v;toast(v?"Dibagikan ke pasangan":"Berbagi dimatikan");view()}}
 function shareH(){if(RO())return`<div class="card"><small class="rl">${pv()}</small></div>`;const p=pa();
  return`<div class="card"><b>Berbagi dengan pasangan</b><small class="rl">${p?`Kalau dinyalakan, menu Haid ${esc(p.name)} akan menampilkan data yang sama dengan milikmu (hanya bisa dilihat, tidak bisa diubah). Bisa dimatikan kapan saja.`:"Hubungkan pasangan dulu untuk memakai fitur ini."}</small>${p?`<button class="btn${PS.me?" out":""}" onclick="setShare(${!PS.me})">${PS.me?"Berhenti berbagi":"Bagikan ke "+esc(p.name)}</button>`:""}</div>`}
@@ -456,14 +477,14 @@ function pgeo(){geo(p=>{PG=[p.coords.latitude,p.coords.longitude];$("#pgs").text
 async function addP(){const n=$("#pn").value.trim();if(!n)return;if(await run(sb.from("places").insert({couple_id:C,name:n.slice(0,60),note:$("#pt").value.trim().slice(0,200),lat:PG?PG[0]:null,lng:PG?PG[1]:null}))){PG=null;await loadAll();view()}}
 async function delP(id){if(await run(sb.from("places").delete().eq("id",id))){await loadAll();view()}}
 async function push(p,q){let b=null,c=null;try{const bt=await navigator.getBattery();b=Math.round(bt.level*100);c=bt.charging}catch(e){}
- if(await run(sb.from("status").upsert({user_id:U.id,couple_id:C,battery:b,charging:c,lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,updated_at:new Date().toISOString()}))){await loadAll();view();if(!q)toast(b==null?"Lokasi dibagikan (baterai tidak terbaca di browser ini)":"Lokasi dan baterai dibagikan");await markDay()}}
+ if(await run(sb.from("status").upsert({user_id:U.id,couple_id:C,battery:b,charging:c,lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,updated_at:new Date().toISOString()}))){await loadAll();view();if(!q)toast(b==null?"Lokasi dibagikan (baterai tidak terbaca di browser ini)":"Lokasi dan baterai dibagikan");await markDay();return true}}
 function share(){geo(p=>push(p))}
 let LV=0,LW=null,LT=0;
 function liveStop(){if(LV){navigator.geolocation.clearWatch(LW);LV=0}}
 function liveToggle(){if(LV){liveStop();toast("Berbagi langsung dimatikan");view();return}
  if(!navigator.geolocation)return toast("Browser ini tidak mendukung lokasi");
  LV=1;LT=0;LW=navigator.geolocation.watchPosition(p=>{if(Date.now()-LT<30000)return;LT=Date.now();push(p,1)},e=>{liveStop();toast("Lokasi gagal: "+e.message);view()},{enableHighAccuracy:true,maximumAge:10000});toast("Berbagi langsung aktif selama app terbuka");view()}
-async function unshare(){liveStop();if(await run(sb.from("status").delete().eq("user_id",U.id))){await loadAll();view();toast("Lokasimu sudah dihapus")}}
+async function unshare(){liveStop();if(apGet()==="1")apPut("0");if(await run(sb.from("status").delete().eq("user_id",U.id))){await loadAll();view();toast("Lokasimu sudah dihapus")}}
 init();
 </script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body></html>
